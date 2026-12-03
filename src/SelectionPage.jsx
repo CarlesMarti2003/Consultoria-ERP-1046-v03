@@ -14,9 +14,14 @@ const files = [
 export function SelectionPage({ section }) {
   const odooCost = costTotals(vendors.odoo.costs).tco
   const bcCost = costTotals(vendors.bc.costs).tco
+  const items = section === 'comparativa'
+    ? [['comparativa', 'Resultats de la comparativa'], ['tria-odoo', 'Per què triem Odoo'], ['valoracio', 'Valoració per criteri'], ['avaluacio-fitxers', 'Matrius i RFP']]
+    : section === 'gap'
+      ? [['informe-gap', 'Informe GAP'], ...fit.map(({ id, label }) => [id.toLowerCase(), label])]
+      : [...parameters.map(([label], index) => ['parametre-' + (index + 1), label]), ['pilot', 'Proves del pilot']]
 
   return <>
-    <ProjectSectionIntro page="seleccio" section={section}>
+    <ProjectSectionIntro page="seleccio" section={section} items={items}>
       Recomanem un pilot amb Odoo per gestionar les compres, l’estoc i la qualitat en el mateix sistema.
     </ProjectSectionIntro>
     {section === 'comparativa' && <section id="comparativa" className="section-space wrap">
@@ -28,13 +33,13 @@ export function SelectionPage({ section }) {
         <div><dt>Odoo</dt><dd>{score(result.odoo)} <span>/ 5</span></dd><dd>{euros(odooCost)} a tres anys</dd></div>
         <div><dt>Business Central</dt><dd>{score(result.bc)} <span>/ 5</span></dd><dd>{euros(bcCost)} a tres anys</dd></div>
       </dl>
-      <div className="selection-evaluation selection-rationale">
+      <div id="tria-odoo" className="selection-evaluation selection-rationale">
         <h2>Per què triem Odoo</h2>
         <p>Per al pilot triem Odoo 19 Enterprise Custom en Odoo.sh. El cost a tres anys és {euros(bcCost - odooCost)} inferior i queda dins del límit simulat de {euros(scenario.cap)} sense IVA. Business Central supera el límit en {euros(bcCost - scenario.cap)}.</p>
         <p>Compres pot contrastar les línies de diverses ofertes en una sola vista. La recepció en tres passos permet separar l’entrada, la inspecció i l’estoc disponible. Són dos punts que responen al procés proposat per a Ceràmica Riu Sec.</p>
       </div>
       <p className="selection-note">La nota pondera els criteris que es poden valorar amb les RFP. Abans de contractar cal acreditar l’empresa implantadora i el suport local, i provar la migració, la connexió comptable, el rendiment i l’accessibilitat.</p>
-      <div className="selection-evaluation">
+      <div id="valoracio" className="selection-evaluation">
         <h2>Valoració per criteri</h2>
         <div className="table-scroll" tabIndex="0" role="region" aria-label="Puntuacions dels ERP per criteri">
           <table className="selection-table">
@@ -58,11 +63,11 @@ export function SelectionPage({ section }) {
       <div className="section-heading-row">
         <p>Els tres desenvolupaments previstos són l’històric del pla, l’avís per ordre afectada i la còpia dels criteris de qualitat aplicats a cada lot. La resta es pot provar amb configuració o canvis en la manera de treballar.</p>
       </div>
-      <a className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Informe-GAP-Ceramica-Riu-Sec.pdf'} download>
+      <a id="informe-gap" className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Informe-GAP-Ceramica-Riu-Sec.pdf'} download>
         Descarregar l’informe GAP de Ceràmica Riu Sec (PDF)
       </a>
       <ul className="gap-list" role="list">{fit.map(({ id, label, data, odoo, adaptation, resolution, test }) =>
-        <li key={id}>
+        <li key={id} id={id.toLowerCase()}>
           <div className="gap-heading">
             <p>{id} · {adaptation}</p>
             <h2>{label}</h2>
@@ -86,8 +91,8 @@ export function SelectionPage({ section }) {
     </section>}
     {section === 'parametritzacio' && <section id="parametritzacio" className="section-space wrap">
       <div className="section-heading-row"><p>Prepararem un magatzem amb articles de mostra d’argila i esmalt en la base de proves d’Odoo.</p></div>
-      <ul className="selection-list" role="list">{parameters.map(([label, module, setting, validation]) =>
-        <li key={label}>
+      <ul className="selection-list" role="list">{parameters.map(([label, module, setting, validation], index) =>
+        <li key={label} id={'parametre-' + (index + 1)}>
           <h2>{label}</h2>
           <dl className="selection-fields">
             <div><dt>Mòdul</dt><dd>{module}</dd></div>
@@ -96,7 +101,7 @@ export function SelectionPage({ section }) {
           </dl>
         </li>
       )}</ul>
-      <div className="selection-evaluation">
+      <div id="pilot" className="selection-evaluation">
         <h2>Proves del pilot</h2>
         <ul className="pilot-list" role="list">{pilot.map(([label, expected]) =>
           <li key={label}><h3>{label}</h3><p>{expected}</p></li>

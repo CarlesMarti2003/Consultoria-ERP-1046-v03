@@ -1,18 +1,48 @@
-import { projectNavigation, pageHref, sectionHref } from './navigation.js'
+import { projectNavigation, jumpHref, pageHref, sectionHref } from './navigation.js'
 
-export function PageIntro({ label, title, children }) {
-  return <header className="page-intro wrap">
-    {label && <p className="page-label">{label}</p>}
-    <h1 tabIndex={-1}>{title}</h1>
-    <p className="page-intro-copy">{children}</p>
-  </header>
+const casePhoto = { file: 'ceramica-illustrativa.png', width: 1672, height: 941 }
+const nexePhoto = { file: 'consultoria-hero.jpg', width: 2400, height: 1600 }
+
+function OpeningPhoto({ image }) {
+  return <figure className="case-intro-visual">
+    <img className="case-intro-image" src={import.meta.env.BASE_URL + 'images/' + image.file} alt="" width={image.width} height={image.height} fetchPriority="high" />
+  </figure>
 }
 
-export function ProjectSectionIntro({ page, section, children }) {
+function OpeningIndex({ title, links, marker = '↓' }) {
+  return <nav className="opening-index" aria-labelledby="opening-index-title">
+    <h2 id="opening-index-title">{title}</h2>
+    <ul role="list">
+      {links.map(([href, name]) => <li key={href}><a href={href}>{name}<span aria-hidden="true">{marker}</span></a></li>)}
+    </ul>
+  </nav>
+}
+
+export function PageIntro({ page, section, label, title, items, indexTitle = 'Tria un apartat', image, children }) {
+  const photo = image === 'case' ? casePhoto : image === 'nexe' ? nexePhoto : null
+  const header = <header className={photo ? 'page-intro case-intro' : 'page-intro'}>
+    <div>
+      {label && <p className="page-label">{label}</p>}
+      <h1 tabIndex={-1}>{title}</h1>
+      <p className="page-intro-copy">{children}</p>
+    </div>
+    {photo && <OpeningPhoto image={photo} />}
+  </header>
+
+  if (!items) return <div className="wrap">{header}</div>
+
+  return <div className="wrap page-opening">
+    {section && <ProjectBreadcrumbs page={page} />}
+    {header}
+    <OpeningIndex title={indexTitle} links={items.map(([id, name]) => [jumpHref(page, id, section), name])} />
+  </div>
+}
+
+export function ProjectSectionIntro({ page, section, items, indexTitle, children }) {
   const { sections, label } = projectNavigation.find((item) => item.page === page)
   const title = sections.find(([id]) => id === section)?.[1] || label
   return <>
-    <PageIntro label={label} title={title}>{children}</PageIntro>
+    <PageIntro page={page} section={section} label={label} title={title} image="case" items={items || [[section, title]]} indexTitle={indexTitle}>{children}</PageIntro>
     <nav className="section-navigation wrap" aria-label={'Pàgines de ' + label}>
       <ul role="list">{sections.map(([id, name]) =>
         <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
@@ -68,15 +98,14 @@ export function ProjectOverview() {
           <h1 tabIndex={-1}>{clientLogo}</h1>
           <p className="page-intro-copy">Fabricant de taulells amb 64 persones. El projecte analitza com coordinar l’aprovisionament de matèries primeres.</p>
         </div>
-        <figure className="case-intro-visual">
-          <img className="case-intro-image" src={import.meta.env.BASE_URL + 'images/ceramica-illustrativa.png'} alt="" width="1672" height="941" fetchPriority="high" />
-        </figure>
+        <OpeningPhoto image={casePhoto} />
       </header>
       <section className="case-brief">
         <article><h2>El repte</h2><p>Els correus i fulls separats dificulten conéixer l’estoc real i provoquen compres urgents i avisos tardans.</p></article>
         <article><h2>L’objectiu</h2><p>Tindre el material a temps i compartir la informació entre producció, compres, magatzem i qualitat.</p></article>
         <article id="abast"><h2>L’abast</h2><p>De la necessitat de producció al registre del material acceptat. La fabricació i el pagament queden fora.</p></article>
       </section>
+      <OpeningIndex title="Apartats del projecte" marker="→" links={projectNavigation.slice(1).map(({ page, label, sections }) => [sectionHref(page, sections[0][0]), label])} />
     </div>
     <section id="apartats" className="section-space wrap">
       <h2 id="project-index-title">Explora el projecte</h2>

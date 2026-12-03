@@ -4,7 +4,7 @@ import { caseStudies, team } from './content.js'
 import { ImprovementPage, ProcessPage, RequirementsPage } from './Practice4.jsx'
 
 import { mainNavigation as navigation, projectNavigation as caseNavigation, legalNavigation as footerNavigation, readRoute, projectBase, sectionHref } from './navigation.js'
-import { PageIntro, ProjectBreadcrumbs, ProjectOverview, ProjectPager } from './ProjectUI.jsx'
+import { PageIntro, ProjectOverview, ProjectPager } from './ProjectUI.jsx'
 
 const asset = (file) => import.meta.env.BASE_URL + 'images/' + file
 
@@ -78,26 +78,18 @@ function Header({ page }) {
 
 function Home() {
   return <>
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="wrap home-hero-content">
-        <div className="home-hero-copy">
-          <h1 id="home-title" tabIndex={-1}>Consultoria ERP per a la teua empresa</h1>
-          <p className="home-lead">Analitzem els processos i definim què necessita el teu negoci abans de triar una solució ERP.</p>
-          <div className="home-actions">
-            <a className="action-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
-            <a className="text-link" href="#/serveis">Veure els serveis</a>
-          </div>
-        </div>
-        <img className="home-hero-image" src={asset('consultoria-hero.jpg')} alt="" width="2400" height="1600" fetchPriority="high" />
-      </div>
-    </section>
-    <section className="section-space home-featured">
+    <PageIntro page="inici" title="Consultoria ERP per a la teua empresa" image="nexe"
+      items={[[ 'projecte-destacat', 'Ceràmica Riu Sec' ], [ 'serveis-nexe', 'Serveis' ], [ 'equip-nexe', 'L’equip' ]]}>
+      Analitzem els processos i definim què necessita el teu negoci abans de triar una solució ERP.
+    </PageIntro>
+    <section id="projecte-destacat" className="section-space home-featured">
       <div className="wrap home-featured-grid">
         <div>
           <p className="page-label">Projecte en curs</p>
           <h2><a href={projectBase}>Ceràmica Riu Sec</a></h2>
           <p>Revisem l’aprovisionament de matèries primeres d’un fabricant de taulells d’Onda, des del pla de fabricació fins al registre del material acceptat.</p>
           <nav className="home-project-links" aria-label="Accessos a Ceràmica Riu Sec">
+            <a className="text-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
             <a className="text-link" href={sectionHref('proces', 'model-actual')}>Diagrama AS-IS</a>
             <a className="text-link" href={sectionHref('seleccio', 'comparativa')}>Comparativa ERP</a>
           </nav>
@@ -108,13 +100,13 @@ function Home() {
         </dl>
       </div>
     </section>
-    <section className="section-space home-offering">
+    <section id="serveis-nexe" className="section-space home-offering">
       <div className="wrap">
         <div className="home-section-heading"><h2>En què podem ajudar-te</h2><a className="text-link" href="#/serveis">Veure tots els serveis</a></div>
         <div className="home-offering-grid">{serviceOfferings.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.result}</p></article>)}</div>
       </div>
     </section>
-    <section className="home-contact section-space">
+    <section id="equip-nexe" className="home-contact section-space">
       <div className="wrap"><h2>L’equip de Nexe</h2><a className="text-link" href="#/consultora">Conéixer l’equip</a></div>
     </section>
   </>
@@ -127,17 +119,18 @@ const serviceOfferings = [
   { title:'Planificació de la implantació', description:'Definim les fases, els responsables i les comprovacions que caldrà preparar per al canvi de sistema.', result:'Proposta de fases i validacions.' },
 ]
 function Services() {
-  return <><PageIntro title="Serveis de consultoria ERP">Analitzem el treball de cada departament i preparem una proposta perquè l’empresa puga avaluar una solució adequada.</PageIntro>
-    <section className="section-space"><div className="wrap service-catalogue">{serviceOfferings.map((item) => <article key={item.title}><h2>{item.title}</h2><p>{item.description}</p><p className="service-result"><strong>Resultat del treball</strong>{item.result}</p></article>)}</div></section>
-    <section className="section-space project-brief"><div className="wrap split-section"><h2>Com es concreta</h2><div className="body-copy"><p>El treball amb Ceràmica Riu Sec mostra les activitats que revisem, els problemes detectats i la proposta que estem desenvolupant.</p><a className="text-link next-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a></div></div></section>
+  const items = [...serviceOfferings.map(({ title }, index) => ['servei-' + (index + 1), title]), ['com-es-concreta', 'Com es concreta']]
+  return <><PageIntro page="serveis" title="Serveis de consultoria ERP" image="nexe" items={items}>Analitzem el treball de cada departament i preparem una proposta perquè l’empresa puga avaluar una solució adequada.</PageIntro>
+    <section className="section-space"><div className="wrap service-catalogue">{serviceOfferings.map((item, index) => <article key={item.title} id={'servei-' + (index + 1)}><h2>{item.title}</h2><p>{item.description}</p><p className="service-result"><strong>Resultat del treball</strong>{item.result}</p></article>)}</div></section>
+    <section id="com-es-concreta" className="section-space project-brief"><div className="wrap split-section"><h2>Com es concreta</h2><div className="body-copy"><p>El treball amb Ceràmica Riu Sec mostra les activitats que revisem, els problemes detectats i la proposta que estem desenvolupant.</p><a className="text-link next-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a></div></div></section>
   </>
 }
 
 function Cases() {
   return <>
-    <PageIntro title="Projectes">Treballs d’anàlisi i millora de processos.</PageIntro>
+    <PageIntro page="casos" title="Projectes" image="case" indexTitle="Tria un projecte" items={caseStudies.map(({ slug, name }) => [slug, name])}>Treballs d’anàlisi i millora de processos.</PageIntro>
     <section className="section-space cases-section">
-      <div className="wrap case-list">{caseStudies.map((item) => <article className="client-case" key={item.slug}>
+      <div className="wrap case-list">{caseStudies.map((item) => <article className="client-case" key={item.slug} id={item.slug}>
         <div className="client-case-copy">
           <p className="page-label">{item.sector} · {item.location}</p>
           <h2><a href={'#/casos/' + item.slug}>{item.name}</a></h2>
@@ -154,12 +147,12 @@ function Cases() {
 function Consultancy() {
   return (
     <>
-      <PageIntro title="L’equip de Nexe">
+      <PageIntro page="consultora" title="L’equip de Nexe" indexTitle="Membres de l’equip" items={team.map(({ name }, index) => ['membre-' + (index + 1), name])}>
         Som quatre estudiants d’Enginyeria Informàtica i Matemàtica Computacional. Estudiem com treballa l’empresa, identifiquem on es perd informació i definim què hauria de resoldre una solució ERP.
       </PageIntro>
       <section className="section-space team-section" aria-label="Funcions de l’equip">
         <div className="wrap">
-          <ul className="team-list" role="list">{team.map((person) => <li key={person.name}><h2>{person.name}</h2><p className="team-role">{person.role}</p><p className="team-responsibility">{person.responsibility}</p><p className="team-studies">{person.studies}</p></li>)}</ul>
+          <ul className="team-list" role="list">{team.map((person, index) => <li key={person.name} id={'membre-' + (index + 1)}><h2>{person.name}</h2><p className="team-role">{person.role}</p><p className="team-responsibility">{person.responsibility}</p><p className="team-studies">{person.studies}</p></li>)}</ul>
         </div>
       </section>
     </>
@@ -193,11 +186,11 @@ function Contact() {
   }
 
   return <>
-    <PageIntro title="Contacte">Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
+    <PageIntro page="contacte" title="Contacte" items={[[ 'responsable-contacte', 'Responsable de contacte' ], [ 'formulari-contacte', 'Formulari de prova' ]]}>Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
     <section className="section-space">
       <div className="wrap contact-editorial">
-        <div><h2>Héctor Balaguer Romero</h2><p>Gerent i responsable de relació amb clients.</p><a className="text-link next-link" href="#/consultora">Conéixer l’equip</a></div>
-        <form className="contact-form" onSubmit={testForm} onChange={() => setValid(false)} noValidate aria-labelledby="contact-form-title" aria-describedby="contact-help">
+        <div id="responsable-contacte"><h2>Héctor Balaguer Romero</h2><p>Gerent i responsable de relació amb clients.</p><a className="text-link next-link" href="#/consultora">Conéixer l’equip</a></div>
+        <form id="formulari-contacte" className="contact-form" onSubmit={testForm} onChange={() => setValid(false)} noValidate aria-labelledby="contact-form-title" aria-describedby="contact-help">
           <h2 id="contact-form-title">Formulari de prova</h2>
           <p id="contact-help">Utilitza dades fictícies. La prova comprova el format dels camps sense enviar ni guardar informació. Tots els camps són obligatoris, tret del d’empresa.</p>
           <div className="contact-form-fields">
@@ -222,10 +215,10 @@ function Contact() {
 function Privacy() {
   return (
     <>
-      <PageIntro title="Informació de privacitat">
+      <PageIntro page="privacitat" title="Informació de privacitat" items={[[ 'dades-web', 'Dades a la web' ]]}>
         Com presentem la informació de l’equip i què passa quan visites aquesta web.
       </PageIntro>
-      <section className="section-space info-section">
+      <section id="dades-web" className="section-space info-section">
         <div className="wrap info-layout">
           <h2>Dades a la web</h2>
           <div className="info-copy">
@@ -242,10 +235,10 @@ function Privacy() {
 function Cookies() {
   return (
     <>
-      <PageIntro title="Ús de cookies">
+      <PageIntro page="cookies" title="Ús de cookies" items={[[ 'estat-cookies', 'Estat actual' ]]}>
         Informació sobre les tecnologies que utilitza actualment aquesta web.
       </PageIntro>
-      <section className="section-space info-section">
+      <section id="estat-cookies" className="section-space info-section">
         <div className="wrap info-layout">
           <h2>Estat actual</h2>
           <div className="info-copy">
@@ -286,13 +279,10 @@ export default function App() {
     const frame = requestAnimationFrame(() => {
       const destination = target && document.getElementById(target)
       if (destination) {
-        const heading = target === section
-          ? document.querySelector('main h1') || destination
-          : destination.querySelector('h2, h3, h4') || destination
-        heading.tabIndex = -1
+        const heading = destination.querySelector('h2, h3, h4, dt, caption') || destination
+        if (!heading.matches('a[href]')) heading.tabIndex = -1
         heading.focus({ preventScroll: true })
-        if (target === section) window.scrollTo(0, 0)
-        else destination.scrollIntoView({ block: 'start' })
+        destination.scrollIntoView({ block: 'start' })
       } else {
         if (routeChanged.current) document.querySelector('main h1')?.focus({ preventScroll: true })
         window.scrollTo(0, 0)
@@ -318,7 +308,6 @@ export default function App() {
   </>
   return <><Header page={page} /><main id="main-content">
     {isProject ? <div className="wrap">
-      {section && <ProjectBreadcrumbs page={page} />}
       <div className="project-body">{content}{section && <ProjectPager page={page} section={section} />}</div>
     </div> : content}
   </main><Footer /></>

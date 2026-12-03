@@ -73,39 +73,45 @@ export function sectionHref(page, section) {
   return href + '?seccio=' + section
 }
 
+export function jumpHref(page, target, section) {
+  const href = section ? sectionHref(page, section) : pageHref(page)
+  return href + '?punt=' + encodeURIComponent(target)
+}
+
 export function readRoute(hash = window.location.hash) {
   const [rawPath, query = ''] = hash.split('?')
   const path = rawPath.replace(/\/$/, '') || '#'
   const canonical = legacyRoutes[path] || path
   const params = new URLSearchParams(query)
+  const point = params.get('punt') || ''
   const target = params.get('seccio') || params.get('vista') || ''
 
   for (const { page, sections } of projectNavigation) {
     const section = sections.find(([id]) => sectionHref(page, id) === canonical)
     if (section) {
       const [id] = section
-      return { page, section: id, target: page === 'seleccio' && id === 'comparativa' && target === 'avaluacio-fitxers' ? target : '' }
+      return { page, section: id, target: point || (page === 'seleccio' && id === 'comparativa' && target === 'avaluacio-fitxers' ? target : '') }
     }
   }
 
   if (canonical === projectBase + '/analisi' || (canonical === pageHref('proces') && target === 'preocupacions')) {
-    return { page: 'proces', section: 'diagnostic', target: 'diagnostic' }
+    return { page: 'proces', section: 'diagnostic', target: '' }
   }
   if (canonical === pageHref('millora') && target === 'tasques-erp') {
-    return { page: 'requisits', section: 'tasques-erp', target: 'tasques-erp' }
+    return { page: 'requisits', section: 'tasques-erp', target: '' }
   }
 
   const item = pages.find(({ href }) => href.replace(/\/$/, '') === canonical.replace(/\/$/, ''))
   const page = item?.page || 'notfound'
   const sections = item?.sections ?? []
   const defaultSection = sections[0]?.[0] || ''
-  if (sections.some(([id]) => id === target)) return { page, section: target, target }
+  if (sections.some(([id]) => id === target)) return { page, section: target, target: point }
   if (page === 'proces' && /^activitat-[1-8]$/.test(target)) return { page, section: 'activitats', target }
   if (page === 'requisits' && (/^hu-(0[1-9]|1[01])$/.test(target) || ['planificacio', 'compres', 'recepcio', 'coordinacio'].includes(target))) {
     return { page, section: 'histories', target }
   }
   if (page === 'seleccio' && target === 'avaluacio-fitxers') return { page, section: 'comparativa', target }
-  if (page === 'millora' && target === 'prioritats') return { page, section: 'canvis', target: 'canvis' }
+  if (page === 'millora' && target === 'prioritats') return { page, section: 'canvis', target: '' }
   if (page === 'projecte' && ['abast', 'apartats'].includes(target)) return { page, section: '', target }
-  return { page, section: defaultSection, target: '' }
+  return { page, section: defaultSection, target: point }
 }
