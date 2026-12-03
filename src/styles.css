@@ -35,6 +35,7 @@ button,input,textarea { font: inherit; }
 button { cursor: pointer; }
 button,a { -webkit-tap-highlight-color: transparent; }
 :where(a,button,summary,input,textarea,[tabindex]):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+:where(h1,h2,h3,h4)[tabindex="-1"]:focus { outline: none; }
 html { scroll-padding-top: 6rem; }
 .site-footer a:focus-visible { outline-color: var(--color-panel); }
 .wrap { width: min(calc(100% - 5rem),72rem); margin-inline: auto; }
