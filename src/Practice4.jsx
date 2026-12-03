@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { steps } from './content.js'
 import { analysis, differentialData, erpTasks, improvementCategories, userStories } from './practice4Content.js'
-import { PageIntro, SectionLinks } from './ProjectUI.jsx'
+import { ProjectSectionIntro } from './ProjectUI.jsx'
 import { sectionHref } from './navigation.js'
 import { modelUrl } from './modelAssets.js'
 
@@ -44,7 +44,6 @@ function ProcessDiagram({ title, image, model, caption, textHref, textLabel }) {
 
   const ready = loaded && !failed
   return <div className="model-access">
-    <h2>{title}</h2>
     <p>{caption}</p>
     <div className="model-links">
       <button type="button" className="action-link" ref={opener} onClick={openDiagram} aria-haspopup="dialog">Obrir el diagrama</button>
@@ -100,10 +99,8 @@ const currentDecisions = {
 
 export function ProcessPage({ section }) {
   return <>
-    <PageIntro label="Aprovisionament de matèries primeres" title="El procés actual">Producció, compres, magatzem i qualitat es coordinen amb correus, telefonades i fulls de càlcul separats.</PageIntro>
-    <SectionLinks page="proces" section={section} />
+    <ProjectSectionIntro page="proces" section={section}>Producció, compres, magatzem i qualitat es coordinen amb correus, telefonades i fulls de càlcul separats.</ProjectSectionIntro>
     {section === 'abast' && <section id="abast" className="section-space wrap">
-      <h2>Abast del procés</h2>
       <dl className="process-scope-grid">
         <div><dt>Inici</dt><dd>Producció detecta una necessitat d’argila o esmalt en el pla de fabricació.</dd></div>
         <div><dt>Final</dt><dd>El material està disponible. Les diferències de recepció i els lots rebutjats o pendents de qualitat es deriven al tractament corresponent.</dd></div>
@@ -111,7 +108,6 @@ export function ProcessPage({ section }) {
       </dl>
     </section>}
     {section === 'activitats' && <section id="activitats" className="section-space wrap">
-      <h2>Les huit activitats</h2>
       <nav className="activity-jump" aria-label="Anar a una activitat">
         <ol role="list">{steps.map((step, index) => <li key={step.title}>
           <a href={sectionHref('proces', 'activitat-' + (index + 1))}>{step.title}</a>
@@ -121,7 +117,7 @@ export function ProcessPage({ section }) {
         {steps.map((step, index) => {
           const item = analysis[index]
           return <li className="process-item" key={item.id} id={'activitat-' + (index + 1)}>
-            <div className="process-step-title"><span className="step-number" aria-hidden="true">{item.id}</span><h3>{step.title}</h3></div>
+            <div className="process-step-title"><span className="step-number" aria-hidden="true">{item.id}</span><h2>{step.title}</h2></div>
             <div className="process-step-content">
               <p className="process-step-action"><strong>{step.owner}.</strong> {step.summary}</p>
               <dl className="process-fields">
@@ -129,15 +125,13 @@ export function ProcessPage({ section }) {
                 <div><dt>Eixida</dt><dd>{step.output}</dd></div>
               </dl>
               <p className="process-decision"><strong>Punt de decisió.</strong> {currentDecisions[item.id]}</p>
-              <details className="activity-details">
-                <summary aria-label={'Anàlisi i millora del pas: ' + step.title}>Anàlisi i millora del pas <span aria-hidden="true">+</span></summary>
-                <div className="activity-analysis">
-                  <p><strong>{item.assessment}.</strong> {item.diagnosis}</p>
-                  <p><strong>Impacte i preocupacions possibles.</strong> {item.participantConcern} {item.consequence}</p>
-                  <p><strong>Millora proposada.</strong> {item.improvement}</p>
-                  <p><strong>Justificació.</strong> {item.justification}</p>
-                </div>
-              </details>
+            </div>
+            <div className="activity-analysis">
+              <h3>Anàlisi i millora del pas</h3>
+              <p><strong>{item.assessment}.</strong> {item.diagnosis}</p>
+              <p><strong>Impacte i preocupacions possibles.</strong> {item.participantConcern} {item.consequence}</p>
+              <p><strong>Millora proposada.</strong> {item.improvement}</p>
+              <p><strong>Justificació.</strong> {item.justification}</p>
             </div>
           </li>
         })}
@@ -175,8 +169,7 @@ const improvedFlow = [
 
 export function ImprovementPage({ section }) {
   return <>
-    <PageIntro label="Aprovisionament de matèries primeres" title="Proposta de millora">Compartir les dades en un ERP reduiria compres urgents, registres duplicats i errors de coordinació.</PageIntro>
-    <SectionLinks page="millora" section={section} />
+    <ProjectSectionIntro page="millora" section={section}>Compartir les dades en un ERP reduiria compres urgents, registres duplicats i errors de coordinació.</ProjectSectionIntro>
     {section === 'canvis' && <section id="canvis" className="section-space wrap">
       <h2>Les quatre categories de millora</h2>
       <div className="improvement-list">{improvementCategories.map((item) => <article key={item.title}>
@@ -210,13 +203,14 @@ function StoryReferences({ ids }) {
 
 export function RequirementsPage({ section }) {
   return <>
-    <PageIntro title="Requisits ERP">Històries d’usuari, dades diferencials i cobertura de les tasques del procés proposat.</PageIntro>
-    <SectionLinks page="requisits" section={section} />
+    <ProjectSectionIntro page="requisits" section={section}>Històries d’usuari, dades diferencials i cobertura de les tasques del procés proposat.</ProjectSectionIntro>
     {section === 'histories' && <section id="histories" className="section-space wrap">
-      <h2>Històries d’usuari</h2>
       <p className="requirements-note">Les històries HU-05 i HU-07 descriuen particularitats que cal verificar en els productes avaluats.</p>
-      <div className="requirement-groups">{requirementGroups.map((group, index) => <details id={group.id} key={group.id} className="requirement-group" open={index === 0}>
-        <summary><span>{group.title}</span><span aria-hidden="true">+</span></summary>
+      <nav className="activity-jump" aria-label="Anar a un grup d’històries">
+        <ul role="list">{requirementGroups.map(({ id, title }) => <li key={id}><a href={sectionHref('requisits', id)}>{title}</a></li>)}</ul>
+      </nav>
+      <div className="requirement-groups">{requirementGroups.map((group) => <section id={group.id} key={group.id} className="requirement-group">
+        <h2>{group.title}</h2>
         <div className="story-list">{group.stories.map((id) => {
           const story = userStories.find((item) => item.id === id)
           return <article className="user-story" key={id} id={id.toLowerCase()} aria-labelledby={id + '-title'}>
@@ -226,10 +220,9 @@ export function RequirementsPage({ section }) {
             {story.differentialReason && <p className="story-check"><strong>Particularitat.</strong> {story.differentialReason}</p>}
           </article>
         })}</div>
-      </details>)}</div>
+      </section>)}</div>
     </section>}
     {section === 'dades' && <section id="dades" className="section-space wrap">
-      <h2>Dades diferencials</h2>
       <p className="table-help">Desplaça la taula horitzontalment per veure totes les columnes.</p>
       <div className="table-scroll" role="region" aria-label="Dades diferencials del procés" tabIndex={0}>
         <table className="work-table">
@@ -240,7 +233,6 @@ export function RequirementsPage({ section }) {
       </div>
     </section>}
     {section === 'tasques-erp' && <section id="tasques-erp" className="section-space wrap">
-      <h2>Cobertura ERP</h2>
       <p className="requirements-note">Les tasques d’usuari requereixen una entrada o decisió humana. Les tasques de servei automatitzen càlculs, emissions i registres.</p>
       <p className="table-help">Desplaça la taula horitzontalment per veure totes les columnes.</p>
       <div className="table-scroll" role="region" aria-label="Tasques amb suport ERP" tabIndex={0}>

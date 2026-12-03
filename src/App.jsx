@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { caseStudies, team } from './content.js'
 import { ImprovementPage, ProcessPage, RequirementsPage } from './Practice4.jsx'
 
-import { mainNavigation as navigation, projectNavigation as caseNavigation, legalNavigation as footerNavigation, readRoute, projectBase } from './navigation.js'
-import { PageIntro, ProjectBreadcrumbs, ProjectMenu, ProjectOverview, ProjectPager } from './ProjectUI.jsx'
+import { mainNavigation as navigation, projectNavigation as caseNavigation, legalNavigation as footerNavigation, readRoute, projectBase, sectionHref } from './navigation.js'
+import { PageIntro, ProjectBreadcrumbs, ProjectOverview, ProjectPager } from './ProjectUI.jsx'
 
 const asset = (file) => import.meta.env.BASE_URL + 'images/' + file
 
@@ -93,7 +93,15 @@ function Home() {
     </section>
     <section className="section-space home-featured">
       <div className="wrap home-featured-grid">
-        <div><p className="page-label">Projecte en curs</p><h2><a href={projectBase}>Ceràmica Riu Sec</a></h2><p>Revisem l’aprovisionament de matèries primeres d’un fabricant de taulells d’Onda, des del pla de fabricació fins al registre del material acceptat.</p></div>
+        <div>
+          <p className="page-label">Projecte en curs</p>
+          <h2><a href={projectBase}>Ceràmica Riu Sec</a></h2>
+          <p>Revisem l’aprovisionament de matèries primeres d’un fabricant de taulells d’Onda, des del pla de fabricació fins al registre del material acceptat.</p>
+          <nav className="home-project-links" aria-label="Accessos a Ceràmica Riu Sec">
+            <a className="text-link" href={sectionHref('proces', 'model-actual')}>Diagrama AS-IS</a>
+            <a className="text-link" href={sectionHref('seleccio', 'comparativa')}>Comparativa ERP</a>
+          </nav>
+        </div>
         <dl>
           <div><dt>Equips implicats</dt><dd>Producció, compres, magatzem i qualitat.</dd></div>
           <div><dt>Objectiu</dt><dd>Disposar de material a temps i d’un estoc fiable.</dd></div>
@@ -278,14 +286,13 @@ export default function App() {
     const frame = requestAnimationFrame(() => {
       const destination = target && document.getElementById(target)
       if (destination) {
-        const disclosure = destination.closest('details')
-        if (disclosure) disclosure.open = true
-        const heading = destination.querySelector(':scope > h2, :scope > h3') || destination
+        const heading = target === section
+          ? document.querySelector('main h1') || destination
+          : destination.querySelector('h2, h3, h4') || destination
         heading.tabIndex = -1
         heading.focus({ preventScroll: true })
-        const sectionMenu = target === section && document.querySelector('.section-navigation')
-        const scrollTarget = sectionMenu || destination
-        scrollTarget.scrollIntoView({ block: 'start' })
+        if (target === section) window.scrollTo(0, 0)
+        else destination.scrollIntoView({ block: 'start' })
       } else {
         if (routeChanged.current) document.querySelector('main h1')?.focus({ preventScroll: true })
         window.scrollTo(0, 0)
@@ -310,12 +317,9 @@ export default function App() {
     {page === 'notfound' && <><PageIntro label="Navegació" title="Pàgina no trobada">Pots tornar a l’inici o consultar els projectes de Nexe.</PageIntro><div className="wrap section-space"><a className="action-link" href="#/">Tornar a l’inici</a><a className="text-link" href={projectBase}>Projecte de Ceràmica Riu Sec</a></div></>}
   </>
   return <><Header page={page} /><main id="main-content">
-    {isProject ? <div className="wrap project-shell" data-overview={page === 'projecte'}>
+    {isProject ? <div className="wrap">
       <ProjectBreadcrumbs page={page} />
-      <div className="project-layout">
-        {page !== 'projecte' && <ProjectMenu page={page} />}
-        <div className="project-body">{content}<ProjectPager page={page} section={section} /></div>
-      </div>
+      <div className="project-body">{content}{section && <ProjectPager page={page} section={section} />}</div>
     </div> : content}
   </main><Footer /></>
 }

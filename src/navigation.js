@@ -14,7 +14,7 @@ export const projectNavigation = [
     page: 'proces', label: 'Procés actual', href: projectBase + '/proces',
     description: 'Consulta les huit activitats, els problemes detectats i el model AS-IS.',
     sections: [
-      ['abast', 'Abast del procés'], ['activitats', 'Activitats'],
+      ['abast', 'Abast del procés'], ['activitats', 'Les huit activitats'],
       ['diagnostic', 'Diagnòstic'], ['model-actual', 'Diagrama AS-IS'],
     ],
   },
@@ -39,7 +39,7 @@ export const projectNavigation = [
     description: 'Compara Odoo i Business Central i consulta el GAP i la parametrització.',
     sections: [
       ['comparativa', 'Comparativa'], ['gap', 'Anàlisi GAP'],
-      ['parametritzacio', 'Parametrització'],
+      ['parametritzacio', 'Parametrització bàsica'],
     ],
   },
 ]
@@ -65,7 +65,13 @@ const legacyRoutes = {
 }
 
 export const pageHref = (page) => pages.find((item) => item.page === page)?.href || '#/'
-export const sectionHref = (page, section) => pageHref(page) + '?seccio=' + section
+export function sectionHref(page, section) {
+  const entry = projectNavigation.find((item) => item.page === page)
+  const href = pageHref(page)
+  if (entry?.sections.some(([id]) => id === section)) return href + '/' + section
+  if (page === 'seleccio' && section === 'avaluacio-fitxers') return sectionHref(page, 'comparativa') + '?seccio=' + section
+  return href + '?seccio=' + section
+}
 
 export function readRoute(hash = window.location.hash) {
   const [rawPath, query = ''] = hash.split('?')
@@ -73,6 +79,14 @@ export function readRoute(hash = window.location.hash) {
   const canonical = legacyRoutes[path] || path
   const params = new URLSearchParams(query)
   const target = params.get('seccio') || params.get('vista') || ''
+
+  for (const { page, sections } of projectNavigation) {
+    const section = sections.find(([id]) => sectionHref(page, id) === canonical)
+    if (section) {
+      const [id] = section
+      return { page, section: id, target: page === 'seleccio' && id === 'comparativa' && target === 'avaluacio-fitxers' ? target : '' }
+    }
+  }
 
   if (canonical === projectBase + '/analisi' || (canonical === pageHref('proces') && target === 'preocupacions')) {
     return { page: 'proces', section: 'diagnostic', target: 'diagnostic' }
@@ -92,6 +106,6 @@ export function readRoute(hash = window.location.hash) {
   }
   if (page === 'seleccio' && target === 'avaluacio-fitxers') return { page, section: 'comparativa', target }
   if (page === 'millora' && target === 'prioritats') return { page, section: 'canvis', target: 'canvis' }
-  if (page === 'projecte' && target === 'abast') return { page, section: '', target }
+  if (page === 'projecte' && ['abast', 'apartats'].includes(target)) return { page, section: '', target }
   return { page, section: defaultSection, target: '' }
 }

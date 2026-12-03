@@ -8,13 +8,17 @@ export function PageIntro({ label, title, children }) {
   </header>
 }
 
-export function SectionLinks({ page, section }) {
+export function ProjectSectionIntro({ page, section, children }) {
   const { sections, label } = projectNavigation.find((item) => item.page === page)
-  return <nav className="section-navigation wrap" aria-label={label + ' · subapartats'}>
-    <ul role="list">{sections.map(([id, title]) =>
-      <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{title}</a></li>
-    )}</ul>
-  </nav>
+  const title = sections.find(([id]) => id === section)?.[1] || label
+  return <>
+    <PageIntro label={label} title={title}>{children}</PageIntro>
+    <nav className="section-navigation wrap" aria-label={'Pàgines de ' + label}>
+      <ul role="list">{sections.map(([id, name]) =>
+        <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
+      )}</ul>
+    </nav>
+  </>
 }
 
 export function ProjectBreadcrumbs({ page }) {
@@ -24,28 +28,9 @@ export function ProjectBreadcrumbs({ page }) {
       <li><a href={pageHref('casos')}>Projectes</a></li>
       <li>{page === 'projecte'
         ? <span aria-current="page">Ceràmica Riu Sec</span>
-        : <a href={pageHref('projecte')}>Ceràmica Riu Sec</a>}</li>
+        : <a href={pageHref('projecte')}>Resum de Ceràmica Riu Sec</a>}</li>
       {page !== 'projecte' && <li><span aria-current="page">{item.label}</span></li>}
     </ol>
-  </nav>
-}
-
-const projectGroups = [
-  ['Procés', projectNavigation.slice(1, 3)],
-  ['Solució ERP', projectNavigation.slice(3)],
-]
-
-export function ProjectMenu({ page }) {
-  return <nav className="project-navigation" aria-label="Apartats del projecte">
-    <a className="project-menu-overview" href={pageHref('projecte')}>Resum del projecte</a>
-    <div className="project-menu-groups">
-      {projectGroups.map(([label, entries]) => <div key={label}>
-        <p className="project-menu-label">{label}</p>
-        <ul role="list">{entries.map((item) => <li key={item.page}>
-          <a href={item.href} aria-current={page === item.page ? 'location' : undefined}>{item.label}</a>
-        </li>)}</ul>
-      </div>)}
-    </div>
   </nav>
 }
 
@@ -75,18 +60,32 @@ export function ProjectOverview() {
   />
 
   return <>
-    <PageIntro label="Indústria ceràmica · Onda" title={clientLogo}>Fabricant de taulells amb 64 persones. El projecte analitza com coordinar l’aprovisionament de matèries primeres.</PageIntro>
+    <header className="page-intro wrap case-intro">
+      <div>
+        <p className="page-label">Indústria ceràmica · Onda</p>
+        <h1 tabIndex={-1}>{clientLogo}</h1>
+        <p className="page-intro-copy">Fabricant de taulells amb 64 persones. El projecte analitza com coordinar l’aprovisionament de matèries primeres.</p>
+        <a className="text-link case-index-link" href={sectionHref('projecte', 'apartats')}>Anar a l’índex del projecte ↓</a>
+      </div>
+      <img className="case-intro-image" src={import.meta.env.BASE_URL + 'images/ceramica-illustrativa.png'} alt="" width="1672" height="941" />
+    </header>
     <section className="section-space wrap case-brief">
       <article><h2>El repte</h2><p>Els correus i fulls separats dificulten conéixer l’estoc real i provoquen compres urgents i avisos tardans.</p></article>
       <article><h2>L’objectiu</h2><p>Tindre el material a temps i compartir la informació entre producció, compres, magatzem i qualitat.</p></article>
       <article id="abast"><h2>L’abast</h2><p>De la necessitat de producció al registre del material acceptat. La fabricació i el pagament queden fora.</p></article>
     </section>
-    <section className="section-space wrap">
-      <h2>Explora el projecte</h2>
-      <ul className="project-index" role="list">{projectNavigation.slice(1).map((item) => <li key={item.page}>
-        <h3><a href={item.href}>{item.label}</a></h3>
-        <p>{item.description}</p>
-      </li>)}</ul>
+    <section id="apartats" className="section-space wrap">
+      <h2 id="project-index-title">Explora el projecte</h2>
+      <nav className="project-index" aria-labelledby="project-index-title">
+        {projectNavigation.slice(1).map(({ page, label, description, sections }) => <section key={page}>
+          <h3>{label}</h3>
+          <p>{description}</p>
+          <ul role="list">
+            {sections.map(([id, name]) => <li key={id}><a href={sectionHref(page, id)}>{name}<span aria-hidden="true">→</span></a></li>)}
+            {page === 'seleccio' && <li><a href={sectionHref(page, 'avaluacio-fitxers')}>Matrius i RFP<span aria-hidden="true">→</span></a></li>}
+          </ul>
+        </section>)}
+      </nav>
     </section>
   </>
 }
