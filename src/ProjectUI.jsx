@@ -1,4 +1,4 @@
-import { projectNavigation, jumpHref, pageHref, sectionHref } from './navigation.js'
+import { projectNavigation, pageHref, sectionHref } from './navigation.js'
 
 const casePhoto = { file: 'ceramica-illustrativa.png', width: 1672, height: 941 }
 const sectionPhotos = {
@@ -24,16 +24,7 @@ function Opening({ photo, children }) {
   </div>
 }
 
-function OpeningIndex({ title, links, marker = '↓' }) {
-  return <nav className="opening-index" aria-labelledby="opening-index-title">
-    <h2 id="opening-index-title">{title}</h2>
-    <ul role="list">
-      {links.map(([href, name]) => <li key={href}><a href={href}>{name}<span aria-hidden="true">{marker}</span></a></li>)}
-    </ul>
-  </nav>
-}
-
-export function PageIntro({ page, section, label, title, items, indexTitle = 'Tria un apartat', image, children }) {
+export function PageIntro({ page, section, label, title, image, children }) {
   const photo = image ? { file: 'portades/' + image + '.webp', width: 1440, height: 960 } : null
   const header = <header className="page-intro">
     <div>
@@ -43,31 +34,26 @@ export function PageIntro({ page, section, label, title, items, indexTitle = 'Tr
     </div>
   </header>
 
-  if (!items) return <div className="wrap">{header}</div>
+  if (!page) return <div className="wrap">{header}</div>
 
-  const index = <OpeningIndex title={indexTitle} links={items.map(([id, name]) => [jumpHref(page, id, section), name])} />
   const cover = <Opening photo={photo}>
     {section && <ProjectBreadcrumbs page={page} />}
     {header}
-    {!section && index}
   </Opening>
 
   if (!section) return cover
 
   return <>
-    <div className="project-opening">
-      {cover}
-      <ProjectSectionNavigation page={page} section={section} />
-    </div>
-    <div className="wrap section-jump-links">{index}</div>
+    {cover}
+    <ProjectSectionNavigation page={page} section={section} />
   </>
 }
 
 function ProjectSectionNavigation({ page, section }) {
-  const { sections } = projectNavigation.find((item) => item.page === page)
-  return <nav className="section-navigation" aria-labelledby="section-navigation-title">
+  const { label, sections } = projectNavigation.find((item) => item.page === page)
+  return <nav id="project-section-start" className="section-navigation" aria-labelledby="section-navigation-title">
     <div className="wrap">
-      <h2 id="section-navigation-title">Índex de l’apartat</h2>
+      <h2 id="section-navigation-title">{label}</h2>
       <ul role="list">{sections.map(([id, name]) =>
         <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
       )}</ul>
@@ -75,10 +61,10 @@ function ProjectSectionNavigation({ page, section }) {
   </nav>
 }
 
-export function ProjectSectionIntro({ page, section, items, indexTitle = 'En esta pàgina', children }) {
+export function ProjectSectionIntro({ page, section, children }) {
   const { sections, label } = projectNavigation.find((item) => item.page === page)
   const title = sections.find(([id]) => id === section)?.[1] || label
-  return <PageIntro page={page} section={section} label={label} title={title} image={sectionPhotos[section]} items={items || [[section, title]]} indexTitle={indexTitle}>{children}</PageIntro>
+  return <PageIntro page={page} section={section} label={label} title={title} image={sectionPhotos[section]}>{children}</PageIntro>
 }
 
 export function ProjectBreadcrumbs({ page }) {
@@ -134,7 +120,6 @@ export function ProjectOverview() {
         <article><h2>L’objectiu</h2><p>Tindre el material a temps i compartir la informació entre producció, compres, magatzem i qualitat.</p></article>
         <article id="abast"><h2>L’abast</h2><p>De la necessitat de producció al registre del material acceptat. La fabricació i el pagament queden fora.</p></article>
       </section>
-      <OpeningIndex title="Apartats del projecte" marker="→" links={projectNavigation.slice(1).map(({ page, label, sections }) => [sectionHref(page, sections[0][0]), label])} />
     </Opening>
     <section id="apartats" className="section-space wrap">
       <h2 id="project-index-title">Explora el projecte</h2>

@@ -98,14 +98,9 @@ const currentDecisions = {
   '08': 'Magatzem registra la quantitat acceptada i la ubicació abans d’avisar producció.',
 }
 
-const scopeItems = [['inici-proces', 'Inici'], ['final-proces', 'Final'], ['proveidors-proces', 'Proveïdors']]
-
 export function ProcessPage({ section }) {
-  const items = section === 'abast' ? scopeItems
-    : section === 'activitats' ? steps.map(({ title }, index) => ['activitat-' + (index + 1), title])
-    : section === 'model-actual' ? [['model-actual', 'Veure el diagrama']] : undefined
   return <>
-    <ProjectSectionIntro page="proces" section={section} items={items}>Producció, compres, magatzem i qualitat es coordinen amb correus, telefonades i fulls de càlcul separats.</ProjectSectionIntro>
+    <ProjectSectionIntro page="proces" section={section}>Producció, compres, magatzem i qualitat es coordinen amb correus, telefonades i fulls de càlcul separats.</ProjectSectionIntro>
     {section === 'abast' && <section id="abast" className="section-space wrap">
       <dl className="process-scope-grid">
         <div id="inici-proces"><dt>Inici</dt><dd>Producció detecta una necessitat d’argila o esmalt en el pla de fabricació.</dd></div>
@@ -169,11 +164,8 @@ const improvedFlow = [
 ]
 
 export function ImprovementPage({ section }) {
-  const items = section === 'canvis' ? improvementCategories.map(({ title }, index) => ['millora-' + (index + 1), title])
-    : section === 'recorregut' ? improvedFlow.map(([title], index) => ['recorregut-' + (index + 1), title])
-    : [['model-proposat', 'Veure el diagrama']]
   return <>
-    <ProjectSectionIntro page="millora" section={section} items={items}>Compartir les dades en un ERP reduiria compres urgents, registres duplicats i errors de coordinació.</ProjectSectionIntro>
+    <ProjectSectionIntro page="millora" section={section}>Compartir les dades en un ERP reduiria compres urgents, registres duplicats i errors de coordinació.</ProjectSectionIntro>
     {section === 'canvis' && <section id="canvis" className="section-space wrap">
       <h2>Les quatre categories de millora</h2>
       <div className="improvement-list">{improvementCategories.map((item, index) => <article key={item.title} id={'millora-' + (index + 1)}>
@@ -206,9 +198,8 @@ function StoryReferences({ ids }) {
 }
 
 export function RequirementsPage({ section }) {
-  const items = section === 'histories' ? requirementGroups.map(({ id, title }) => [id, title]) : undefined
   return <>
-    <ProjectSectionIntro page="requisits" section={section} items={items}>Històries d’usuari, dades diferencials i cobertura de les tasques del procés proposat.</ProjectSectionIntro>
+    <ProjectSectionIntro page="requisits" section={section}>Històries d’usuari, dades diferencials i cobertura de les tasques del procés proposat.</ProjectSectionIntro>
     {section === 'histories' && <section id="histories" className="section-space wrap">
       <p className="requirements-note">Les històries HU-05 i HU-07 descriuen particularitats que cal verificar en els productes avaluats.</p>
       <div className="requirement-groups">{requirementGroups.map((group) => <section id={group.id} key={group.id} className="requirement-group">

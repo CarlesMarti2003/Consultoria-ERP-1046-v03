@@ -73,11 +73,6 @@ export function sectionHref(page, section) {
   return href + '?seccio=' + section
 }
 
-export function jumpHref(page, target, section) {
-  const href = section ? sectionHref(page, section) : pageHref(page)
-  return href + '?punt=' + encodeURIComponent(target)
-}
-
 export function readRoute(hash = window.location.hash) {
   const [rawPath, query = ''] = hash.split('?')
   const path = rawPath.replace(/\/$/, '') || '#'

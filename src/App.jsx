@@ -78,8 +78,7 @@ function Header({ page }) {
 
 function Home() {
   return <>
-    <PageIntro page="inici" title="Consultoria ERP per a la teua empresa" image="consultoria-industrial"
-      items={[[ 'projecte-destacat', 'Ceràmica Riu Sec' ], [ 'serveis-nexe', 'Serveis' ], [ 'equip-nexe', 'L’equip' ]]}>
+    <PageIntro page="inici" title="Consultoria ERP per a la teua empresa" image="consultoria-industrial">
       Analitzem els processos i definim què necessita el teu negoci abans de triar una solució ERP.
     </PageIntro>
     <section id="projecte-destacat" className="section-space home-featured">
@@ -121,7 +120,7 @@ const serviceOfferings = [
 function Services() {
   const sectionTitle = 'Àrees de treball'
   return <>
-    <PageIntro page="serveis" title="Serveis de consultoria ERP" image="serveis-consultoria" items={[[ 'arees-treball', sectionTitle ]]}>
+    <PageIntro page="serveis" title="Serveis de consultoria ERP" image="serveis-consultoria">
       Analitzem el treball de cada departament i preparem una proposta perquè l’empresa puga avaluar una solució adequada.
     </PageIntro>
     <section id="arees-treball" className="section-space services-band" aria-labelledby="service-catalogue-title">
@@ -145,7 +144,7 @@ function Services() {
 
 function Cases() {
   return <>
-    <PageIntro page="casos" title="Projectes" image="projectes-ceramica" indexTitle="Tria un projecte" items={caseStudies.map(({ slug, name }) => [slug, name])}>Treballs d’anàlisi i millora de processos.</PageIntro>
+    <PageIntro page="casos" title="Projectes" image="projectes-ceramica">Treballs d’anàlisi i millora de processos.</PageIntro>
     <section className="section-space cases-section">
       <div className="wrap case-list">{caseStudies.map((item) => <article className="client-case" key={item.slug} id={item.slug}>
         <div className="client-case-copy">
@@ -164,7 +163,7 @@ function Cases() {
 function Consultancy() {
   return (
     <>
-      <PageIntro page="consultora" title="L’equip de Nexe" image="equip-nexe" indexTitle="Membres de l’equip" items={team.map(({ name }, index) => ['membre-' + (index + 1), name])}>
+      <PageIntro page="consultora" title="L’equip de Nexe" image="equip-nexe">
         Som quatre estudiants d’Enginyeria Informàtica i Matemàtica Computacional. Estudiem com treballa l’empresa, identifiquem on es perd informació i definim què hauria de resoldre una solució ERP.
       </PageIntro>
       <section className="section-space team-section" aria-label="Funcions de l’equip">
@@ -203,36 +202,31 @@ function Contact() {
   }
 
   return <>
-    <PageIntro page="contacte" title="Contacte" image="contacte-nexe" items={[[ 'responsable-contacte', 'Responsable de contacte' ], [ 'formulari-contacte', 'Formulari de prova' ]]}>Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
-    <section className="section-space">
-      <div className="wrap contact-editorial">
-        <div id="responsable-contacte"><h2>Héctor Balaguer Romero</h2><p>Gerent i responsable de relació amb clients.</p><a className="text-link next-link" href="#/consultora">Conéixer l’equip</a></div>
-        <form id="formulari-contacte" className="contact-form" onSubmit={testForm} onChange={() => setValid(false)} noValidate aria-labelledby="contact-form-title" aria-describedby="contact-help">
-          <h2 id="contact-form-title">Formulari de prova</h2>
-          <p id="contact-help">Utilitza dades fictícies. La prova comprova el format dels camps sense enviar ni guardar informació. Tots els camps són obligatoris, tret del d’empresa.</p>
-          <div className="contact-form-fields">
-            {contactFields.map((field) => {
-              const id = 'contact-' + field.name
-              const props = { id, name: field.name, required: Boolean(field.empty), 'aria-invalid': errors[field.name] ? true : undefined, 'aria-describedby': errors[field.name] ? id + '-error' : undefined }
-              return <div key={field.name} className={field.wide ? 'contact-form-full' : undefined}>
-                <label htmlFor={id}>{field.label}</label>
-                {field.name === 'message' ? <textarea {...props} rows="4" /> : <input {...props} type={field.type || 'text'} autoComplete={field.autoComplete} />}
-                {errors[field.name] && <p className="field-error" id={id + '-error'}>{errors[field.name]}</p>}
-              </div>
-            })}
+    <PageIntro page="contacte" title="Contacte" image="contacte-nexe">Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
+    <form id="formulari-contacte" className="wrap section-space contact-form" onSubmit={testForm} onChange={() => setValid(false)} noValidate aria-labelledby="contact-form-title" aria-describedby="contact-help">
+      <h2 id="contact-form-title">Formulari de prova</h2>
+      <p id="contact-help">Utilitza dades fictícies. La prova comprova el format dels camps sense enviar ni guardar informació. Tots els camps són obligatoris, tret del d’empresa.</p>
+      <div className="contact-form-fields">
+        {contactFields.map((field) => {
+          const id = 'contact-' + field.name
+          const props = { id, name: field.name, required: Boolean(field.empty), 'aria-invalid': errors[field.name] ? true : undefined, 'aria-describedby': errors[field.name] ? id + '-error' : undefined }
+          return <div key={field.name} className={field.wide ? 'contact-form-full' : undefined}>
+            <label htmlFor={id}>{field.label}</label>
+            {field.name === 'message' ? <textarea {...props} rows="4" /> : <input {...props} type={field.type || 'text'} autoComplete={field.autoComplete} />}
+            {errors[field.name] && <p className="field-error" id={id + '-error'}>{errors[field.name]}</p>}
           </div>
-          <button className="action-link" type="submit">Provar el formulari</button>
-          <p className="contact-result" role="status">{valid && 'Prova completada. Els camps s’han validat. El missatge és una simulació.'}</p>
-        </form>
+        })}
       </div>
-    </section>
+      <button className="action-link" type="submit">Provar el formulari</button>
+      <p className="contact-result" role="status">{valid && 'Prova completada. Els camps s’han validat. El missatge és una simulació.'}</p>
+    </form>
   </>
 }
 
 function Privacy() {
   return (
     <>
-      <PageIntro page="privacitat" title="Informació de privacitat" items={[[ 'dades-web', 'Dades a la web' ]]}>
+      <PageIntro page="privacitat" title="Informació de privacitat">
         Com presentem la informació de l’equip i què passa quan visites aquesta web.
       </PageIntro>
       <section id="dades-web" className="section-space info-section">
@@ -252,7 +246,7 @@ function Privacy() {
 function Cookies() {
   return (
     <>
-      <PageIntro page="cookies" title="Ús de cookies" items={[[ 'estat-cookies', 'Estat actual' ]]}>
+      <PageIntro page="cookies" title="Ús de cookies">
         Informació sobre les tecnologies que utilitza actualment aquesta web.
       </PageIntro>
       <section id="estat-cookies" className="section-space info-section">
@@ -294,11 +288,14 @@ export default function App() {
   useEffect(() => {
     document.title = [sectionTitle, titles[page], isProject && 'Ceràmica Riu Sec', 'Nexe Consultoria ERP'].filter(Boolean).join(' - ')
     const frame = requestAnimationFrame(() => {
-      const destination = target && document.getElementById(target)
+      const targetElement = target && document.getElementById(target)
+      const sectionStart = section && routeChanged.current && document.getElementById('project-section-start')
+      const destination = targetElement || sectionStart
       if (destination) {
-        const heading = destination.querySelector('h2, h3, h4, dt, caption') || destination
-        if (!heading.matches('a[href]')) heading.tabIndex = -1
-        heading.focus({ preventScroll: true })
+        const focusSelector = targetElement ? 'h2, h3, h4, dt, caption' : '[aria-current="page"]'
+        const focusTarget = destination.querySelector(focusSelector) || destination
+        if (!focusTarget.matches('a[href]')) focusTarget.tabIndex = -1
+        focusTarget.focus({ preventScroll: true })
         destination.scrollIntoView({ block: 'start' })
       } else {
         if (routeChanged.current) document.querySelector('main h1')?.focus({ preventScroll: true })

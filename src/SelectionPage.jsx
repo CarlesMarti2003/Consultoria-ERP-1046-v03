@@ -14,14 +14,8 @@ const files = [
 export function SelectionPage({ section }) {
   const odooCost = costTotals(vendors.odoo.costs).tco
   const bcCost = costTotals(vendors.bc.costs).tco
-  const items = section === 'comparativa'
-    ? [['comparativa', 'Resultats de la comparativa'], ['tria-odoo', 'Per què triem Odoo'], ['valoracio', 'Valoració per criteri'], ['avaluacio-fitxers', 'Matrius i RFP']]
-    : section === 'gap'
-      ? [['informe-gap', 'Informe GAP'], ...fit.map(({ id, label }) => [id.toLowerCase(), label])]
-      : [...parameters.map(([label], index) => ['parametre-' + (index + 1), label]), ['pilot', 'Proves del pilot']]
-
   return <>
-    <ProjectSectionIntro page="seleccio" section={section} items={items}>
+    <ProjectSectionIntro page="seleccio" section={section}>
       Recomanem un pilot amb Odoo per gestionar les compres, l’estoc i la qualitat en el mateix sistema.
     </ProjectSectionIntro>
     {section === 'comparativa' && <section id="comparativa" className="section-space wrap">
