@@ -47,7 +47,7 @@ html { scroll-padding-top: calc(var(--site-header-height) + 1rem); }
 .page-intro { padding-block: 2.5rem 2rem; border-bottom: 1px solid var(--color-line); }
 .page-intro h1 { font-size: clamp(2.15rem,4vw,3.5rem); }
 .page-intro .page-label + h1 { margin-top: .55rem; }
-.project-logo { display: block; width: min(100%, 23rem); height: auto; }
+.project-logo { display: block; width: min(100%, 43rem); height: auto; aspect-ratio: 11 / 2; object-fit: cover; filter: brightness(0) invert(1); }
 .page-intro-copy { margin-top: 1rem; color: var(--color-muted); font-size: 1.05rem; }
 .section-heading-row { margin-bottom: 1.5rem; }
 .section-heading-row p { color: var(--color-muted); margin-top: .6rem; }
@@ -83,7 +83,7 @@ html { scroll-padding-top: calc(var(--site-header-height) + 1rem); }
 .home-featured h2 { font-size: 2.3rem; margin-block: .7rem 1rem; }
 .home-featured h2 a:hover,.client-case-copy h2 a:hover { color: var(--color-accent); text-decoration: underline; }
 .home-featured p:not(.page-label) { color: var(--color-muted); }
-.home-project-links { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; margin-top: .65rem; }
+.home-project-links { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; margin-top: .9rem; }
 .home-project-links a { min-height: 44px; }
 .home-featured dl { margin: 0; }
 .home-featured dl > div + div { margin-top: 1rem; }
@@ -96,7 +96,7 @@ dd { margin: .3rem 0 0; }
 .service-catalogue-intro { margin-bottom: clamp(1.35rem,3vw,2rem); }
 .service-catalogue-intro h2 { font-size: clamp(2.15rem,4vw,3.5rem); }
 .service-catalogue-intro p { margin-top: .65rem; }
-.service-catalogue-intro .text-link { min-height: 44px; margin-top: .25rem; }
+.service-catalogue-intro .action-link { margin-top: .85rem; }
 .service-catalogue { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; }
 .service-catalogue h3 { font-family: var(--font-editorial); font-size: 1.6rem; font-weight: 400; letter-spacing: -.025em; margin-bottom: .65rem; }
 .service-result { margin-top: 1rem; }
@@ -140,11 +140,11 @@ dd { margin: .3rem 0 0; }
 .cover-content > .page-intro { display: grid; align-items: center; flex: 1 0 auto; padding-block: clamp(2.5rem, 6vw, 4.8rem); border: 0; }
 .cover-content .page-intro h1 { font-size: clamp(2.25rem, 6vw, 5.25rem); line-height: 1.07; }
 .cover-content .page-intro-copy { color: inherit; }
-.cover-content > .case-intro { padding-block: clamp(1.35rem, 3vw, 2.4rem); }
+.cover-content > .case-intro { padding-block: clamp(1.35rem, 3vw, 2.4rem) .75rem; }
+.case-intro .page-intro-copy { margin-top: .75rem; }
 .cover-content .page-label,.opening-index a span { color: var(--color-copper); }
 .cover-content .project-breadcrumbs ol,.cover-content .project-breadcrumbs [aria-current] { color: inherit; }
 .cover-content .project-breadcrumbs li + li { border-color: var(--color-dark-line); }
-.case-intro .project-logo { width: min(100%, 27rem); aspect-ratio: 11 / 2; object-fit: cover; filter: brightness(0) invert(1); }
 .opening-index { padding-block: 1rem; border-bottom: 1px solid var(--color-line); }
 .opening-index h2 { font-size: clamp(1.25rem, 2.2vw, 1.65rem); margin-bottom: .6rem; }
 .opening-index ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.3rem; padding: 0; margin: 0; list-style: none; }
@@ -237,12 +237,17 @@ dd { margin: .3rem 0 0; }
 .source-list li + li { margin-top: 1.25rem; }
 .source-list a,.document-help a,.info-copy a { overflow-wrap: anywhere; }
 .section-panel .wrap { width: 100%; }
-.section-navigation { background: var(--color-dark); border-block-start: 2px solid var(--color-copper); padding: clamp(.65rem,2vw,1.1rem); }
-.section-navigation p { color: var(--color-on-dark); font-weight: 600; margin-bottom: .5rem; }
-.section-navigation ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8.6rem),1fr)); gap: .45rem; list-style: none; padding: 0; margin: 0; }
-.section-navigation a { display: flex; align-items: center; min-height: 44px; height: 100%; padding: .55rem .7rem; border: 1px solid var(--color-control-line); text-decoration: none; font-size: .95rem; line-height: 1.3; color: var(--color-on-dark); }
-.section-navigation a:hover { border-color: var(--color-copper); text-decoration: underline; }
-.section-navigation a[aria-current] { background: var(--color-copper); color: var(--color-dark); border-color: var(--color-copper); font-weight: 600; }
+.project-opening { display: flex; flex-direction: column; min-height: calc(100vh - var(--site-header-height) - 1px); min-height: calc(100svh - var(--site-header-height) - 1px); }
+.project-opening > .page-cover { display: flex; flex: 1 0 auto; }
+.project-opening .cover-content { min-height: 0; }
+.section-navigation { background: var(--color-soft); border-bottom: 1px solid var(--color-line); padding-top: 1rem; }
+.section-navigation h2 { font-size: clamp(1.25rem, 2vw, 1.65rem); margin-bottom: .35rem; }
+.section-navigation ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8.6rem),1fr)); gap: 0 clamp(.6rem, 2vw, 1.5rem); list-style: none; padding: 0; margin: 0; }
+.section-navigation li { border-top: 1px solid var(--color-line); }
+.section-navigation a { display: flex; align-items: center; min-height: 44px; height: 100%; padding: .5rem 0; border-bottom: 3px solid transparent; text-decoration: none; font-size: .95rem; line-height: 1.3; }
+.section-navigation a:hover { color: var(--color-accent); text-decoration: underline; }
+.section-navigation a[aria-current] { border-bottom-color: var(--color-accent); color: var(--color-accent); font-weight: 600; }
+.section-jump-links .opening-index a:hover,.section-jump-links .opening-index a:focus-visible,.section-jump-links .opening-index a span { color: var(--color-accent); }
 .site-footer { background: var(--color-dark); color: var(--color-on-dark); flex-shrink: 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding-block: 1.75rem; }
 .footer-meta strong { font-family: var(--font-editorial); font-size: 1.1rem; font-weight: 400; }
@@ -263,7 +268,6 @@ dd { margin: .3rem 0 0; }
   .case-brief { grid-template-columns: 1fr; gap: .7rem; padding-block: .8rem; }
   .case-brief p { margin-top: .3rem; }
   .cover-content > .page-intro { padding-block: 1.5rem; }
-  .case-intro .project-logo { width: min(100%, 20rem); }
   .opening-index { padding-block: .5rem; }
   .opening-index h2 { margin-bottom: .45rem; }
   .opening-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; }

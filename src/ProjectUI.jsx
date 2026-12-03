@@ -45,23 +45,33 @@ export function PageIntro({ page, section, label, title, items, indexTitle = 'Tr
 
   if (!items) return <div className="wrap">{header}</div>
 
-  return <Opening photo={photo}>
-    {section && <>
-      <ProjectBreadcrumbs page={page} />
-      <ProjectSectionNavigation page={page} section={section} />
-    </>}
+  const index = <OpeningIndex title={indexTitle} links={items.map(([id, name]) => [jumpHref(page, id, section), name])} />
+  const cover = <Opening photo={photo}>
+    {section && <ProjectBreadcrumbs page={page} />}
     {header}
-    <OpeningIndex title={indexTitle} links={items.map(([id, name]) => [jumpHref(page, id, section), name])} />
+    {!section && index}
   </Opening>
+
+  if (!section) return cover
+
+  return <>
+    <div className="project-opening">
+      {cover}
+      <ProjectSectionNavigation page={page} section={section} />
+    </div>
+    <div className="wrap section-jump-links">{index}</div>
+  </>
 }
 
 function ProjectSectionNavigation({ page, section }) {
   const { sections } = projectNavigation.find((item) => item.page === page)
   return <nav className="section-navigation" aria-labelledby="section-navigation-title">
-    <p id="section-navigation-title">Índex de l’apartat</p>
-    <ul role="list">{sections.map(([id, name]) =>
-      <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
-    )}</ul>
+    <div className="wrap">
+      <h2 id="section-navigation-title">Índex de l’apartat</h2>
+      <ul role="list">{sections.map(([id, name]) =>
+        <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
+      )}</ul>
+    </div>
   </nav>
 }
 

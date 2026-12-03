@@ -89,7 +89,7 @@ function Home() {
           <h2><a href={projectBase}>Ceràmica Riu Sec</a></h2>
           <p>Revisem l’aprovisionament de matèries primeres d’un fabricant de taulells d’Onda, des del pla de fabricació fins al registre del material acceptat.</p>
           <nav className="home-project-links" aria-label="Accessos a Ceràmica Riu Sec">
-            <a className="text-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
+            <a className="action-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
             <a className="text-link" href={sectionHref('proces', 'model-actual')}>Diagrama AS-IS</a>
             <a className="text-link" href={sectionHref('seleccio', 'comparativa')}>Comparativa ERP</a>
           </nav>
@@ -129,7 +129,7 @@ function Services() {
         <header className="service-catalogue-intro">
           <h2 id="service-catalogue-title">{sectionTitle}</h2>
           <p id="com-es-concreta">El treball amb Ceràmica Riu Sec mostra les activitats que revisem, els problemes detectats i la proposta que estem desenvolupant.</p>
-          <a className="text-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
+          <a className="action-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
         </header>
         <div className="service-catalogue">
           {serviceOfferings.map((item, index) => <article key={item.title} id={'servei-' + (index + 1)}>
