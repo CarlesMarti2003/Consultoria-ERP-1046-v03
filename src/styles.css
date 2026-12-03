@@ -77,9 +77,13 @@ html { scroll-padding-top: calc(var(--site-header-height) + 1rem); }
 .home-offering,.home-featured { padding-block: clamp(2.5rem, 5vw, 4rem); }
 .home-section-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.5rem; }
 .home-offering-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2rem; }
-.home-offering-grid article { border-top: 1px solid var(--color-line); padding-top: 1rem; }
-.home-offering-grid p { color: var(--color-muted); margin-top: .5rem; font-size: .92rem; }
-.home-offering { background: var(--color-panel); border-block: 1px solid var(--color-line); }
+.home-offering-grid p { margin-top: .5rem; font-size: .92rem; }
+.services-band { background: var(--color-dark); color: var(--color-on-dark); border-block: 1px solid var(--color-dark-line); }
+.services-band article { border-top: 1px solid var(--color-dark-line); padding-top: 1rem; }
+.services-band article p { color: var(--color-on-dark-muted); }
+.services-band .text-link,.service-result strong { color: var(--color-copper); }
+.services-band .text-link:hover { color: var(--color-on-dark); }
+.services-band a:focus-visible { outline-color: var(--color-copper); }
 .home-featured-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
 .home-featured h2 { font-size: 2.3rem; margin-block: .7rem 1rem; }
 .home-featured h2 a:hover,.client-case-copy h2 a:hover { color: var(--color-accent); text-decoration: underline; }
@@ -95,11 +99,9 @@ dd { margin: .3rem 0 0; }
 .home-contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .home-contact p { color: var(--color-muted); margin-top: .5rem; }
 .service-catalogue { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; }
-.service-catalogue article { border-top: 1px solid var(--color-line); padding-top: 1rem; }
 .service-catalogue h2 { font-size: 1.6rem; margin-bottom: .65rem; }
-.service-catalogue p { color: var(--color-muted); }
 .service-result { margin-top: 1rem; }
-.service-result strong { display: block; font-weight: 500; color: var(--color-ink); font-size: .8rem; }
+.service-result strong { display: block; font-weight: 600; font-size: .85rem; }
 .split-section { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
 .body-copy,.info-copy { color: var(--color-muted); }
 .body-copy p + p,.info-copy p + p { margin-top: 1rem; }
