@@ -2,6 +2,21 @@ import { projectNavigation, jumpHref, pageHref, sectionHref } from './navigation
 
 const casePhoto = { file: 'ceramica-illustrativa.png', width: 1672, height: 941 }
 const nexePhoto = { file: 'consultoria-hero.jpg', width: 2400, height: 1600 }
+const sectionPhotos = {
+  abast: 'inventari-materies',
+  activitats: 'activitats-magatzem',
+  diagnostic: 'diagnostic-compres',
+  'model-actual': 'flux-actual',
+  canvis: 'millores-proces',
+  recorregut: 'recorregut-proposat',
+  'model-proposat': 'flux-proposat',
+  histories: 'histories-usuaris',
+  dades: 'dades-lots',
+  'tasques-erp': 'tasques-erp',
+  comparativa: 'comparativa-erp',
+  gap: 'analisi-gap',
+  parametritzacio: 'parametritzacio-pilot',
+}
 
 function OpeningPhoto({ image }) {
   return <figure className="case-intro-visual">
@@ -19,7 +34,9 @@ function OpeningIndex({ title, links, marker = '↓' }) {
 }
 
 export function PageIntro({ page, section, label, title, items, indexTitle = 'Tria un apartat', image, children }) {
-  const photo = image === 'case' ? casePhoto : image === 'nexe' ? nexePhoto : null
+  const photo = image === 'nexe' ? nexePhoto
+    : image ? { file: 'portades/' + image + '.webp', width: 1440, height: 960 }
+    : null
   const header = <header className={photo ? 'page-intro case-intro' : 'page-intro'}>
     <div>
       {label && <p className="page-label">{label}</p>}
@@ -42,7 +59,7 @@ export function ProjectSectionIntro({ page, section, items, indexTitle, children
   const { sections, label } = projectNavigation.find((item) => item.page === page)
   const title = sections.find(([id]) => id === section)?.[1] || label
   return <>
-    <PageIntro page={page} section={section} label={label} title={title} image="case" items={items || [[section, title]]} indexTitle={indexTitle}>{children}</PageIntro>
+    <PageIntro page={page} section={section} label={label} title={title} image={sectionPhotos[section]} items={items || [[section, title]]} indexTitle={indexTitle}>{children}</PageIntro>
     <nav className="section-navigation wrap" aria-label={'Pàgines de ' + label}>
       <ul role="list">{sections.map(([id, name]) =>
         <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
