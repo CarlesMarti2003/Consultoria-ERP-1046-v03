@@ -60,8 +60,8 @@ export function ProjectSectionIntro({ page, section, items, indexTitle, children
   const title = sections.find(([id]) => id === section)?.[1] || label
   return <>
     <PageIntro page={page} section={section} label={label} title={title} image={sectionPhotos[section]} items={items || [[section, title]]} indexTitle={indexTitle}>{children}</PageIntro>
-    <nav className="section-navigation wrap" aria-label={'Pàgines de ' + label}>
-      <ul role="list">{sections.map(([id, name]) =>
+    <nav className="section-navigation" aria-label={'Pàgines de ' + label}>
+      <ul className="wrap" role="list">{sections.map(([id, name]) =>
         <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
       )}</ul>
     </nav>

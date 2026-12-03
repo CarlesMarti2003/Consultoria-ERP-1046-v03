@@ -52,15 +52,15 @@ function Header({ page }) {
     <a className="skip-link" href="#main-content" onClick={skipToContent}>Saltar al contingut</a>
     <div className="wrap header-inner">
       <a className="brand" href="#/" aria-label="Nexe Consultoria ERP, tornar a l’inici">
-        <img src={asset('nexe-logo.svg')} alt="" width="1200" height="420" />
+        <img src={asset('nexe-logo-clar.svg')} alt="" width="1200" height="420" />
       </a>
       <button ref={menuButton} type="button" className="menu-button" aria-expanded={menuOpen}
         aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
-        {menuOpen ? 'Tancar menú' : 'Menú'} <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
+        {menuOpen ? 'Tancar menú' : 'Menú'} <span className="menu-icon" aria-hidden="true" />
       </button>
       <nav id="main-navigation" className="main-navigation" aria-label="Navegació principal" data-open={menuOpen}>
         <ul role="list">{navigation.map((item) => <li key={item.page}>
-          <a href={item.href}
+          <a href={item.href} className={item.page === 'contacte' ? 'nav-contact' : undefined}
             aria-current={page === item.page ? 'page' : item.page === 'casos' && isProject ? 'location' : undefined}
             onClick={() => {
               if (menuOpen && item.href === window.location.hash) {

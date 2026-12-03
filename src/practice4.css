@@ -14,9 +14,10 @@
 .work-table { width: 100%; min-width: 44rem; border-collapse: collapse; text-align: left; font-size: .95rem; line-height: 1.6; }
 .work-table th,.work-table td { border-bottom: 1px solid var(--color-line); vertical-align: top; padding: 1rem 1.3rem 1rem 0; }
 .work-table th:last-child,.work-table td:last-child { padding-right: 0; }
-.work-table thead { background: var(--color-soft); }
+.work-table thead { background: var(--color-dark); }
 .work-table thead th:first-child { padding-left: .8rem; }
-.work-table thead th { color: var(--color-heading); font-size: .875rem; font-weight: 600; border-bottom-color: var(--color-accent); }
+.work-table thead th { color: var(--color-on-dark); font-size: .875rem; font-weight: 600; border-bottom-color: var(--color-copper); }
+.work-table tbody tr:nth-child(even) { background: var(--color-panel); }
 .work-table tbody th { font-weight: 500; min-width: 9rem; }
 .work-table tbody th a,.reference-links a { text-decoration: underline; }
 .work-table td { color: var(--color-muted); min-width: 9rem; }
