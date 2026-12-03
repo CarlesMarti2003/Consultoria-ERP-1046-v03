@@ -53,8 +53,13 @@ function ProjectSectionNavigation({ page, section }) {
   const { label, sections } = projectNavigation.find((item) => item.page === page)
   return <nav id="project-section-start" className="section-navigation" aria-labelledby="section-navigation-title">
     <div className="wrap">
-      <h2 id="section-navigation-title">{label}</h2>
-      <ul role="list">{sections.map(([id, name]) =>
+      <h2 id="section-navigation-title">Índex del projecte</h2>
+      <ul className="section-navigation-groups" role="list" aria-label="Blocs del projecte">
+        {projectNavigation.slice(1).map((group) => <li key={group.page}>
+          <a href={sectionHref(group.page, group.sections[0][0])} aria-current={page === group.page ? 'true' : undefined}>{group.label}</a>
+        </li>)}
+      </ul>
+      <ul className="section-navigation-pages" role="list" aria-label={'Pàgines de ' + label}>{sections.map(([id, name]) =>
         <li key={id}><a href={sectionHref(page, id)} aria-current={section === id ? 'page' : undefined}>{name}</a></li>
       )}</ul>
     </div>
