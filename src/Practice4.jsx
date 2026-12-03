@@ -146,8 +146,8 @@ export function ProcessPage({ section }) {
           <caption>Resum dels problemes detectats i les millores proposades</caption>
           <thead><tr><th scope="col">Activitat</th><th scope="col">Problema</th><th scope="col">Decisió</th><th scope="col">Millora</th><th scope="col">Categories BPR</th></tr></thead>
           <tbody>{analysis.map((item, index) => <tr key={item.id}>
-            <th scope="row"><a href={sectionHref('proces', 'activitat-' + (index + 1))}>{item.id} · {item.step}</a></th>
-            <td>{item.problemSummary}</td><td>{currentDecisions[item.id]}</td><td>{item.improvementSummary}</td><td>{item.category.replaceAll('; ', ' · ')}</td>
+            <th scope="row"><a href={sectionHref('proces', 'activitat-' + (index + 1))}>{item.id} - {item.step}</a></th>
+            <td>{item.problemSummary}</td><td>{currentDecisions[item.id]}</td><td>{item.improvementSummary}</td><td>{item.category.replaceAll('; ', ' - ')}</td>
           </tr>)}</tbody>
         </table>
       </div>
@@ -241,7 +241,7 @@ export function RequirementsPage({ section }) {
         <table className="work-table">
           <caption>Relació entre les tasques del TO-BE i les històries d’usuari</caption>
           <thead><tr><th scope="col">Pas i tasca</th><th scope="col">Responsable</th><th scope="col">Tipus de tasca</th><th scope="col">Històries</th></tr></thead>
-          <tbody>{erpTasks.map((task) => <tr key={task.id}><th scope="row">{task.step} · {task.label}</th><td>{task.owner}</td><td>{task.kind}</td><td><StoryReferences ids={userStories.filter((story) => story.taskRefs.includes(task.id)).map((story) => story.id)} /></td></tr>)}</tbody>
+          <tbody>{erpTasks.map((task) => <tr key={task.id}><th scope="row">{task.step} - {task.label}</th><td>{task.owner}</td><td>{task.kind}</td><td><StoryReferences ids={userStories.filter((story) => story.taskRefs.includes(task.id)).map((story) => story.id)} /></td></tr>)}</tbody>
         </table>
       </div>
     </section>}

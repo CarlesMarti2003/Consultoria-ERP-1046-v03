@@ -8,7 +8,7 @@ const initialAnalysis = [
     decision: 'La necessitat coincideix amb el pla confirmat? Si el pla canvia, cal revisar les quantitats i les dates.',
     consequence: 'Compres pot treballar amb quantitats antigues i iniciar una compra urgent.',
     improvement: 'Estandarditzar una petició amb material, quantitat, prioritat i data requerida, vinculada a la versió del pla. Compartir els canvis amb compres des del mateix registre.',
-    category: '1.b · Estandarditzar; 4.b · Automatitzar',
+    category: '1.b - Estandarditzar; 4.b - Automatitzar',
   },
   {
     id: '02', step: 'Comprovar les existències', owner: 'Magatzem',
@@ -19,7 +19,7 @@ const initialAnalysis = [
     decision: 'L’estoc utilitzable cobreix la necessitat? Si no, quina quantitat cal comprar tenint en compte reserves i recepcions pendents?',
     consequence: 'Es compra material que ja hi és o es confia en estoc que no es pot utilitzar.',
     improvement: 'Unificar el registre d’existències, reserves i lots pendents de qualitat. Fer recomptes amb un procediment comú i calcular la quantitat que falta. Definir mínims de reposició segons demanda prevista, termini del proveïdor i capacitat de magatzem.',
-    category: '1.b · Estandarditzar; 2.a · Eliminar duplicats; 3 · Noves necessitats; 4.b · Automatitzar',
+    category: '1.b - Estandarditzar; 2.a - Eliminar duplicats; 3 - Noves necessitats; 4.b - Automatitzar',
   },
   {
     id: '03', step: 'Preparar la sol·licitud', owner: 'Producció, magatzem i compres',
@@ -30,7 +30,7 @@ const initialAnalysis = [
     decision: 'La petició està justificada, té la quantitat correcta i compleix el pressupost? Cal aprovar-la, retornar-la per a corregir-la o rebutjar-la.',
     consequence: 'L’aprovació es converteix en un coll d’ampolla i la compra arriba tard.',
     improvement: 'Usar una sol·licitud única amb aprovació segons import i tipus de compra. Assignar responsable, termini i una persona suplent per a absències. Avisar dels retards i simplificar el circuit per a compres habituals ja autoritzades.',
-    category: '1.a · Revisar; 2.b · Resoldre colls d’ampolla; 4.b · Automatitzar',
+    category: '1.a - Revisar; 2.b - Resoldre colls d’ampolla; 4.b - Automatitzar',
   },
   {
     id: '04', step: 'Seleccionar el proveïdor i fer la comanda', owner: 'Compres',
@@ -41,7 +41,7 @@ const initialAnalysis = [
     decision: 'Quina oferta compleix preu, termini, disponibilitat i especificació? Si cap ho fa, cal buscar una alternativa.',
     consequence: 'Una elecció basada només en el preu pot provocar retards o incidències de qualitat.',
     improvement: 'Comparar ofertes amb criteris comuns i guardar el motiu de l’elecció. Per a compres recurrents, aprofitar proveïdors homologats i condicions acordades; mantindre l’historial junt amb la comanda.',
-    category: '1.a · Revisar; 1.b · Estandarditzar; 4.b · Automatitzar',
+    category: '1.a - Revisar; 1.b - Estandarditzar; 4.b - Automatitzar',
   },
   {
     id: '05', step: 'Seguir el lliurament', owner: 'Compres',
@@ -52,7 +52,7 @@ const initialAnalysis = [
     decision: 'La data confirmada permet mantindre el pla? Si no, cal reclamar, buscar subministrament alternatiu o reprogramar.',
     consequence: 'La fàbrica descobreix massa tard que haurà de reprogramar una ordre.',
     improvement: 'Registrar la data confirmada i els seus canvis, marcar materials crítics i prioritzar les comandes amb risc. Avisar producció abans que el retard afecte el pla.',
-    category: '1.b · Estandarditzar; 2.b · Resoldre colls d’ampolla; 4.b · Automatitzar',
+    category: '1.b - Estandarditzar; 2.b - Resoldre colls d’ampolla; 4.b - Automatitzar',
   },
   {
     id: '06', step: 'Rebre el material', owner: 'Magatzem',
@@ -63,7 +63,7 @@ const initialAnalysis = [
     decision: 'La recepció és completa, parcial o presenta una incidència? Cal registrar la diferència i comunicar-la.',
     consequence: 'Es pot donar per disponible material incomplet o equivocat.',
     improvement: 'Registrar en el moment de l’arribada recepcions completes, parcials o amb incidència contra la comanda. Evitar tornar a copiar les dades de l’albarà, conservar el document original i avisar compres de les diferències.',
-    category: '1.b · Estandarditzar; 2.c · Eliminar documentació innecessària; 4.b · Automatitzar',
+    category: '1.b - Estandarditzar; 2.c - Eliminar documentació innecessària; 4.b - Automatitzar',
   },
   {
     id: '07', step: 'Comprovar la qualitat', owner: 'Qualitat i magatzem',
@@ -74,7 +74,7 @@ const initialAnalysis = [
     decision: 'El lot compleix les especificacions? Cal acceptar-lo, mantindre’l bloquejat per a revisar-lo o rebutjar-lo.',
     consequence: 'Producció pot planificar amb material immobilitzat o rebutjat.',
     improvement: 'Fixar criteris d’acceptació i terminis de revisió. Repartir la cua de revisió entre el personal de qualitat disponible segons la criticitat del lot. Mantindre el lot bloquejat fins a la decisió, prioritzar els que afecten la fabricació i compartir l’estat amb producció i compres.',
-    category: '1.b · Estandarditzar; 2.b · Resoldre colls d’ampolla; 4.b · Automatitzar',
+    category: '1.b - Estandarditzar; 2.b - Resoldre colls d’ampolla; 4.b - Automatitzar',
   },
   {
     id: '08', step: 'Registrar l’entrada', owner: 'Magatzem',
@@ -85,7 +85,7 @@ const initialAnalysis = [
     decision: 'La quantitat acceptada i la ubicació estan confirmades? Només llavors el material pot quedar disponible.',
     consequence: 'L’estoc consultat per altres àrees queda desactualitzat.',
     improvement: 'Unificar el registre d’entrada i l’avís a producció. En confirmar quantitat, qualitat i ubicació, actualitzar l’estoc una sola vegada i enviar l’avís automàticament.',
-    category: '1.a · Revisar; 2.a · Eliminar duplicats; 4.b · Automatitzar',
+    category: '1.a - Revisar; 2.a - Eliminar duplicats; 4.b - Automatitzar',
   },
 ]
 
@@ -108,7 +108,7 @@ export const improvementCategories = [
     reason: 'Redueix les variants del procés i permet reconstruir les decisions sense buscar dades en fitxers separats.',
   },
   {
-    title: 'Resolució de problemes', steps: '02 · 03 · 05 · 06 · 07 · 08',
+    title: 'Resolució de problemes', steps: '02 - 03 - 05 - 06 - 07 - 08',
     change: 'Eliminar registres duplicats, assignar terminis a les aprovacions, prioritzar retards i revisions de qualitat, i registrar les incidències una sola vegada.',
     reason: 'Atén els colls d’ampolla i evita que una tasca pendent quede invisible per als altres departaments.',
   },
@@ -145,7 +145,7 @@ export const userStories = [
   { id: 'HU-02', role: 'responsable de magatzem', need: 'conéixer la quantitat utilitzable, les entrades pendents i la necessitat de reposició', benefit: 'evitar ruptures d’estoc i compres duplicades', differential: false, steps: '02', taskRefs: ['calculate'], acceptance: 'La consulta distingeix existències físiques, reserves, lots bloquejats i entrades confirmades. La reposició considera el consum previst sense comptar dues vegades una reserva.' },
   { id: 'HU-03', role: 'responsable de compres', need: 'saber qui ha de decidir cada petició i si està aprovada, retornada o rebutjada', benefit: 'tramitar les compres autoritzades sense perdre les correccions pendents', differential: false, steps: '03', taskRefs: ['request','request_correction','request_rejected'], acceptance: 'Aprovar permet continuar. Retornar exigeix una correcció i una nova revisió. Rebutjar tanca la petició i guarda el motiu. El responsable i el suplent poden consultar les pendents.' },
   { id: 'HU-04', role: 'comprador', need: 'comparar les ofertes segons el preu, el termini i l’especificació del material', benefit: 'triar un proveïdor adequat i justificar la decisió', differential: false, steps: '04', taskRefs: ['supplier'], acceptance: 'Queden guardades les ofertes i el motiu de selecció. Si cap compleix les condicions, no s’emet la comanda i es repeteix la cerca.' },
-  { id: 'HU-05', role: 'planificador de producció', need: 'saber quines ordres quedarien afectades per un lliurament tardà o un lot bloquejat', benefit: 'decidir a temps si cal reclamar, buscar una alternativa o replanificar', differential: true, differentialReason: 'El requisit concret és relacionar el lot d’argila o esmalt, la seua decisió de qualitat i les ordres que en depenen. Aquesta relació entre qualitat, compres i planificació s’ha de verificar en la solució i els mòduls avaluats.', steps: '05 · 07', taskRefs: ['eta','quality_pending','reject'], acceptance: 'L’avís identifica el material, la causa, la quantitat afectada i les ordres vinculades. Un avís genèric de retard no dona per satisfet aquest requisit.' },
+  { id: 'HU-05', role: 'planificador de producció', need: 'saber quines ordres quedarien afectades per un lliurament tardà o un lot bloquejat', benefit: 'decidir a temps si cal reclamar, buscar una alternativa o replanificar', differential: true, differentialReason: 'El requisit concret és relacionar el lot d’argila o esmalt, la seua decisió de qualitat i les ordres que en depenen. Aquesta relació entre qualitat, compres i planificació s’ha de verificar en la solució i els mòduls avaluats.', steps: '05 - 07', taskRefs: ['eta','quality_pending','reject'], acceptance: 'L’avís identifica el material, la causa, la quantitat afectada i les ordres vinculades. Un avís genèric de retard no dona per satisfet aquest requisit.' },
   { id: 'HU-06', role: 'operari de magatzem', need: 'distingir la part rebuda de la que encara falta i registrar qualsevol diferència', benefit: 'continuar el control de la quantitat rebuda sense tancar la comanda pendent', differential: false, steps: '06', taskRefs: ['receive','partial','qty_issue'], acceptance: 'Una recepció parcial manté el saldo pendent. Només la part rebuda passa a qualitat. Una recepció incorrecta es bloqueja i genera una reclamació identificable.' },
   { id: 'HU-07', role: 'tècnic de qualitat', need: 'avaluar cada lot d’argila o esmalt amb els criteris de la fitxa tècnica vigent', benefit: 'alliberar només material acceptat i deixar constància de la decisió', differential: true, differentialReason: 'Cal associar a cada tipus de matèria primera una versió de fitxa, els criteris aplicables i els resultats de la mostra. No n’hi ha prou amb un camp genèric «acceptat/rebutjat». Els paràmetres i límits concrets els ha de validar qualitat.', steps: '07', taskRefs: ['quality','quality_pending','reject'], acceptance: 'Es conserva la versió de fitxa usada i el resultat de cada criteri. Un resultat pendent bloqueja el lot. Completar les proves torna a obrir la decisió d’acceptació.' },
   { id: 'HU-08', role: 'responsable de magatzem', need: 'confirmar la quantitat acceptada i la ubicació abans que el material figure disponible', benefit: 'mantindre les existències al dia i avisar producció amb una sola confirmació', differential: false, steps: '08', taskRefs: ['locate','register'], acceptance: 'L’operari confirma quantitat i ubicació. Després s’actualitza l’estoc i s’envia l’avís una sola vegada. Un lot pendent o rebutjat no es pot donar d’alta com a utilitzable.' },
@@ -180,5 +180,5 @@ export const erpTasks = [
 export const differentialData = [
   { name:'Versió de la fitxa d’acceptació per argila o esmalt', fields:'Material, versió, vigència i criteris aplicables', use:'Permet saber amb quina especificació s’ha acceptat o rebutjat cada lot. És una configuració específica de qualitat que cal verificar.', stories:'HU-07', source:'Fitxa tècnica validada per qualitat' },
   { name:'Criteris i resultats de la mostra del lot', fields:'Criteri, unitat si correspon, límit admés, resultat i evidència', use:'Conserva el detall que fonamenta la decisió. Els valors i límits no estan inventats: els ha de definir qualitat per a cada material.', stories:'HU-07', source:'Inspecció del lot i fitxa vigent' },
-  { name:'Dependència entre lot o lliurament i ordre de fabricació', fields:'Lot/comanda, ordre afectada, quantitat, data requerida i causa del risc', use:'Permet concretar l’impacte d’un retard o bloqueig sobre la fabricació. Cal comprovar la relació entre els mòduls de qualitat, compres i planificació.', stories:'HU-05 · HU-07', source:'Planificació i assignació de material' },
+  { name:'Dependència entre lot o lliurament i ordre de fabricació', fields:'Lot/comanda, ordre afectada, quantitat, data requerida i causa del risc', use:'Permet concretar l’impacte d’un retard o bloqueig sobre la fabricació. Cal comprovar la relació entre els mòduls de qualitat, compres i planificació.', stories:'HU-05 - HU-07', source:'Planificació i assignació de material' },
 ]

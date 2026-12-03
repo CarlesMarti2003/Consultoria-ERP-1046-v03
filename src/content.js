@@ -83,5 +83,5 @@ export const steps = [
 ]
 
 export const caseStudies = [
-  { slug: 'ceramica-riu-sec', name: 'Ceràmica Riu Sec', sector: 'Indústria ceràmica', location: 'Onda', status: 'Anàlisi i proposta · pendent d’implantació', image: 'ceramica-illustrativa.png', summary: 'Revisem l’aprovisionament de matèries primeres i definim com coordinar producció, compres, magatzem i qualitat amb suport ERP.' },
+  { slug: 'ceramica-riu-sec', name: 'Ceràmica Riu Sec', sector: 'Indústria ceràmica', location: 'Onda', status: 'Anàlisi i proposta - pendent d’implantació', image: 'ceramica-illustrativa.png', summary: 'Revisem l’aprovisionament de matèries primeres i definim com coordinar producció, compres, magatzem i qualitat amb suport ERP.' },
 ]

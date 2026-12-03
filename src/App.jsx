@@ -132,7 +132,7 @@ function Cases() {
     <section className="section-space cases-section">
       <div className="wrap case-list">{caseStudies.map((item) => <article className="client-case" key={item.slug} id={item.slug}>
         <div className="client-case-copy">
-          <p className="page-label">{item.sector} · {item.location}</p>
+          <p className="page-label">{item.sector} - {item.location}</p>
           <h2><a href={'#/casos/' + item.slug}>{item.name}</a></h2>
           <p className="case-status">{item.status}</p>
           <p>{item.summary}</p>
@@ -275,7 +275,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
   useEffect(() => {
-    document.title = [sectionTitle, titles[page], isProject && 'Ceràmica Riu Sec', 'Nexe Consultoria ERP'].filter(Boolean).join(' · ')
+    document.title = [sectionTitle, titles[page], isProject && 'Ceràmica Riu Sec', 'Nexe Consultoria ERP'].filter(Boolean).join(' - ')
     const frame = requestAnimationFrame(() => {
       const destination = target && document.getElementById(target)
       if (destination) {
@@ -307,8 +307,6 @@ export default function App() {
     {page === 'notfound' && <><PageIntro label="Navegació" title="Pàgina no trobada">Pots tornar a l’inici o consultar els projectes de Nexe.</PageIntro><div className="wrap section-space"><a className="action-link" href="#/">Tornar a l’inici</a><a className="text-link" href={projectBase}>Projecte de Ceràmica Riu Sec</a></div></>}
   </>
   return <><Header page={page} /><main id="main-content">
-    {isProject ? <div className="wrap">
-      <div className="project-body">{content}{section && <ProjectPager page={page} section={section} />}</div>
-    </div> : content}
+    {isProject ? <div className="project-body">{content}{section && <ProjectPager page={page} section={section} />}</div> : content}
   </main><Footer /></>
 }

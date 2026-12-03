@@ -2,41 +2,41 @@ const od = 'https://www.odoo.com/documentation/19.0/'
 const bc = 'https://learn.microsoft.com/en-us/dynamics365/business-central/'
 
 export const sources = {
-  O1: ['Odoo · Regles de reposició', od + 'applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html'],
-  O2: ['Odoo · Ofertes alternatives', od + 'applications/inventory_and_mrp/purchase/manage_deals/calls_for_tenders.html'],
-  O3: ['Odoo · Recepció en tres passos', od + 'applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_three_steps.html'],
-  O4: ['Odoo · Controls de qualitat', od + 'applications/inventory_and_mrp/quality/quality_management/quality_control_points.html'],
-  O5: ['Odoo · Regles d’aprovació', od + 'applications/studio/approval_rules.html'],
-  O6: ['Odoo · Regles d’automatització', od + 'applications/studio/automated_actions.html'],
-  O7: ['Odoo · Mètodes de reserva', od + 'applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.html'],
-  O8: ['Odoo · Importació i exportació', od + 'applications/general/export_import_data.html'],
-  O9: ['Odoo · API externa JSON-2', od + 'developer/reference/external_api.html'],
-  O10: ['Odoo · Plans i allotjament', 'https://www.odoo.com/es_ES/pricing'],
-  O11: ['Odoo · Ubicacions per a lots que fallen el control', od + 'applications/inventory_and_mrp/quality/quality_management/failure_locations.html'],
-  O12: ['Odoo · Sol·licituds de pressupost', od + 'applications/inventory_and_mrp/purchase/manage_deals/rfq.html'],
-  B1: ['Microsoft · Paràmetres de planificació', bc + 'setup-best-practices-planning-parameters'],
-  B2: ['Microsoft · Full de demanda', bc + 'production-planning'],
-  B3: ['Microsoft · Fluxos de treball', bc + 'across-workflow'],
-  B4: ['Microsoft · Gestió de la qualitat', bc + 'qms-overview'],
-  B5: ['Microsoft · Configuració de qualitat', bc + 'qms-setup'],
-  B6: ['Microsoft · Recepcions de compra', bc + 'purchasing-how-record-purchases'],
-  B7: ['Microsoft · Paquets de configuració', bc + 'dev-itpro/administration/set-up-standard-company-configuration-packages'],
-  B8: ['Microsoft · Auditoria de canvis', bc + 'dev-itpro/security/security-auditing'],
-  B9: ['Microsoft · Plans i preus', 'https://www.microsoft.com/es-es/dynamics-365/products/business-central/pricing'],
-  B10: ['Microsoft · API de Business Central', bc + 'dev-itpro/api-reference/v2.0/'],
-  B11: ['Microsoft · Aprovació de fulls de demanda', 'https://learn.microsoft.com/en-us/dynamics365/release-plan/2026wave1/smb/dynamics365-business-central/approve-requisition-worksheets-item-journals'],
-  B12: ['Microsoft · Seguiment d’articles', bc + 'inventory-how-work-item-tracking'],
-  B13: ['Microsoft · Pressupostos de compra', bc + 'purchasing-how-request-quotes'],
+  O1: ['Odoo - Regles de reposició', od + 'applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.html'],
+  O2: ['Odoo - Ofertes alternatives', od + 'applications/inventory_and_mrp/purchase/manage_deals/calls_for_tenders.html'],
+  O3: ['Odoo - Recepció en tres passos', od + 'applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_three_steps.html'],
+  O4: ['Odoo - Controls de qualitat', od + 'applications/inventory_and_mrp/quality/quality_management/quality_control_points.html'],
+  O5: ['Odoo - Regles d’aprovació', od + 'applications/studio/approval_rules.html'],
+  O6: ['Odoo - Regles d’automatització', od + 'applications/studio/automated_actions.html'],
+  O7: ['Odoo - Mètodes de reserva', od + 'applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.html'],
+  O8: ['Odoo - Importació i exportació', od + 'applications/general/export_import_data.html'],
+  O9: ['Odoo - API externa JSON-2', od + 'developer/reference/external_api.html'],
+  O10: ['Odoo - Plans i allotjament', 'https://www.odoo.com/es_ES/pricing'],
+  O11: ['Odoo - Ubicacions per a lots que fallen el control', od + 'applications/inventory_and_mrp/quality/quality_management/failure_locations.html'],
+  O12: ['Odoo - Sol·licituds de pressupost', od + 'applications/inventory_and_mrp/purchase/manage_deals/rfq.html'],
+  B1: ['Microsoft - Paràmetres de planificació', bc + 'setup-best-practices-planning-parameters'],
+  B2: ['Microsoft - Full de demanda', bc + 'production-planning'],
+  B3: ['Microsoft - Fluxos de treball', bc + 'across-workflow'],
+  B4: ['Microsoft - Gestió de la qualitat', bc + 'qms-overview'],
+  B5: ['Microsoft - Configuració de qualitat', bc + 'qms-setup'],
+  B6: ['Microsoft - Recepcions de compra', bc + 'purchasing-how-record-purchases'],
+  B7: ['Microsoft - Paquets de configuració', bc + 'dev-itpro/administration/set-up-standard-company-configuration-packages'],
+  B8: ['Microsoft - Auditoria de canvis', bc + 'dev-itpro/security/security-auditing'],
+  B9: ['Microsoft - Plans i preus', 'https://www.microsoft.com/es-es/dynamics-365/products/business-central/pricing'],
+  B10: ['Microsoft - API de Business Central', bc + 'dev-itpro/api-reference/v2.0/'],
+  B11: ['Microsoft - Aprovació de fulls de demanda', 'https://learn.microsoft.com/en-us/dynamics365/release-plan/2026wave1/smb/dynamics365-business-central/approve-requisition-worksheets-item-journals'],
+  B12: ['Microsoft - Seguiment d’articles', bc + 'inventory-how-work-item-tracking'],
+  B13: ['Microsoft - Pressupostos de compra', bc + 'purchasing-how-request-quotes'],
 }
 
 export const vendors = {
   odoo: {
-    name: 'Odoo', edition: 'Odoo 19 Enterprise · Custom · Odoo.sh',
+    name: 'Odoo', edition: 'Odoo 19 Enterprise - Custom - Odoo.sh',
     costs: { monthly: 45, setup: 8500, migration: 2200, training: 1600, extension: 3400, hosting: 1200, support: 2700 },
     plan: 'Compres, Inventari, Fabricació i Qualitat, amb Studio per als camps i les aprovacions. Pilot en una base separada. Mòdul a mida si es confirma l’automatització dels avisos.',
   },
   bc: {
-    name: 'Business Central', edition: 'Dynamics 365 Business Central Online · Premium',
+    name: 'Business Central', edition: 'Dynamics 365 Business Central Online - Premium',
     costs: { monthly: 105, setup: 10500, migration: 2500, training: 2000, extension: 5000, hosting: 0, support: 4200 },
     plan: 'Compres, inventari, planificació, fabricació i extensió Quality Management de Microsoft. Pilot en sandbox. Fluxos i extensió AL per a les relacions que no cobrisca la configuració.',
   },
@@ -146,14 +146,14 @@ export const groups = [
   ]},
   { id:'funcional', name:'Cobertura funcional', weight:5, sheet:'Requisits', rows:[] },
   { id:'entrada', name:'Dades d’entrada', weight:3, sheet:'Requisits', rows:[
-    ['RD-01 · Articles i proveïdors',5,5,5,'Importació amb identificador estable, unitat de mesura i referència de proveïdor.','O8 B7'],
-    ['RD-02 · Lots i recepcions',5,4,4,'Captura de lot, albarà i quantitat per línia de comanda amb seguiment activat.','O3 O4 B6 B12'],
-    ['RD-03 · Fitxa i mesures',5,2,2,'Controls de qualitat disponibles. Cal garantir la versió immutable i els resultats per criteri.','O4 B4 B5'],
+    ['RD-01 - Articles i proveïdors',5,5,5,'Importació amb identificador estable, unitat de mesura i referència de proveïdor.','O8 B7'],
+    ['RD-02 - Lots i recepcions',5,4,4,'Captura de lot, albarà i quantitat per línia de comanda amb seguiment activat.','O3 O4 B6 B12'],
+    ['RD-03 - Fitxa i mesures',5,2,2,'Controls de qualitat disponibles. Cal garantir la versió immutable i els resultats per criteri.','O4 B4 B5'],
   ]},
   { id:'eixida', name:'Informació d’eixida', weight:3, sheet:'Requisits', rows:[
-    ['RE-01 · Estoc i recepcions pendents',5,4,4,'Informació de reposició i saldo pendent amb la configuració de magatzem.','O1 B1 B6'],
-    ['RE-02 · Informe de traçabilitat',4,4,4,'Traçar material i recepció per lot. Verificar l’enllaç amb la decisió de qualitat en el pilot.','O4 O8 B4 B12'],
-    ['RE-03 · Avís per ordre afectada',5,2,2,'Els fluxos estàndard no es donen per suficients per calcular l’impacte per ordre.','O6 B3 B4'],
+    ['RE-01 - Estoc i recepcions pendents',5,4,4,'Informació de reposició i saldo pendent amb la configuració de magatzem.','O1 B1 B6'],
+    ['RE-02 - Informe de traçabilitat',4,4,4,'Traçar material i recepció per lot. Verificar l’enllaç amb la decisió de qualitat en el pilot.','O4 O8 B4 B12'],
+    ['RE-03 - Avís per ordre afectada',5,2,2,'Els fluxos estàndard no es donen per suficients per calcular l’impacte per ordre.','O6 B3 B4'],
   ]},
   { id:'implantador', name:'Implantador', weight:4, sheet:'Consultor', rows:[
     ['Suport regional i SLA',5,null,null,'Demanar personal de suport, cobertura i escalat. Objectiu: primera resposta crítica en quatre hores laborables.',''],
@@ -172,7 +172,7 @@ export function scoredRows(group) {
     })
   }
   if (group.id === 'funcional') return fit.map(item => [
-    item.id + ' · ' + item.label, item.weight, points[item.odoo[0]], points[item.bc[0]],
+    item.id + ' - ' + item.label, item.weight, points[item.odoo[0]], points[item.bc[0]],
     item.odoo[1] + ' / BC: ' + item.bc[1], item.odoo[2] + ' ' + item.bc[2],
   ])
   return group.rows
@@ -192,10 +192,10 @@ export const result = { odoo: weighted(resultRows, 2), bc: weighted(resultRows, 
 
 export const parameters = [
   ['Mestres', 'Inventari i Compres', 'Crear articles amb referència interna, unitat en kg, seguiment per lots, proveïdor i termini.', 'Importar una mostra i quadrar les quantitats per article, ubicació i lot amb els fulls d’origen.'],
-  ['Reposició', 'Inventari · Reposició', 'Ruta Comprar amb activació manual. Per a l’article de prova, mínim de 500 kg, màxim de 1.200 kg i múltiple de 100 kg.', 'Comprovar la proposta de compra amb l’estoc previst. Ajustar els llindars al consum i als terminis reals abans de l’arrancada.'],
+  ['Reposició', 'Inventari - Reposició', 'Ruta Comprar amb activació manual. Per a l’article de prova, mínim de 500 kg, màxim de 1.200 kg i múltiple de 100 kg.', 'Comprovar la proposta de compra amb l’estoc previst. Ajustar els llindars al consum i als terminis reals abans de l’arrancada.'],
   ['Compres', 'Compres i Studio', 'Activar les ofertes alternatives i registrar la fitxa aplicable i el motiu de selecció. Assignar un aprovador i un suplent. Provar una segona aprovació a partir de 2.000 €.', 'Intentar confirmar una sol·licitud pendent i comprovar que queda bloquejada. Direcció ha de validar el llindar.'],
-  ['Recepció', 'Inventari · Magatzems', 'Entrada → Qualitat → Estoc. Quarantena separada. Lliurament posterior per al saldo.', 'Permetre reservar des d’Estoc. Provar que la ruta i els permisos impedixen alliberar lots pendents.'],
-  ['Qualitat', 'Qualitat · Punts de control', 'Aplicar un control als lots de mostra en l’operació d’inspecció. Registrar les mesures i l’evidència amb els límits que determine Qualitat.', 'Comprovar que el lot queda bloquejat fins a la decisió de Qualitat. Provar que l’adaptació conserva la versió i els límits aplicats.'],
+  ['Recepció', 'Inventari - Magatzems', 'Entrada → Qualitat → Estoc. Quarantena separada. Lliurament posterior per al saldo.', 'Permetre reservar des d’Estoc. Provar que la ruta i els permisos impedixen alliberar lots pendents.'],
+  ['Qualitat', 'Qualitat - Punts de control', 'Aplicar un control als lots de mostra en l’operació d’inspecció. Registrar les mesures i l’evidència amb els límits que determine Qualitat.', 'Comprovar que el lot queda bloquejat fins a la decisió de Qualitat. Provar que l’adaptació conserva la versió i els límits aplicats.'],
   ['Rols i avisos', 'Configuració i Studio', 'Producció planifica, compres tramita, magatzem rep i qualitat accepta o rebutja.', 'Activar avisos en alliberament. Provar l’avís de risc per ordre amb identificador únic de la incidència.'],
 ]
 

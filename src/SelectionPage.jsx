@@ -69,7 +69,7 @@ export function SelectionPage({ section }) {
       <ul className="gap-list" role="list">{fit.map(({ id, label, data, odoo, adaptation, resolution, test }) =>
         <li key={id} id={id.toLowerCase()}>
           <div className="gap-heading">
-            <p>{id} · {adaptation}</p>
+            <p>{id} - {adaptation}</p>
             <h2>{label}</h2>
           </div>
           <div className="gap-content">
