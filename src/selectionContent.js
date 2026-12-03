@@ -84,7 +84,7 @@ const coverage = {
   'HU-05': ['Impacte del retard o del lot bloquejat', 5, 'Comanda o lot, ordre afectada, material, quantitat, data requerida i causa.',
     ['CST','Compres i Qualitat aporten les dates i el bloqueig. Cal calcular les ordres afectades i generar l’avís per ordre.','O3 O4 O6 O7'],
     ['CST','Planificació i inspecció aporten dades. L’avís que creua les assignacions de fabricació amb lot o lliurament és una extensió.','B1 B4 B12'],
-    'Desenvolupament a mida', 'Enllaçar el moviment i la necessitat de fabricació, calcular l’impacte per quantitat i data i crear un avís únic per ordre i incidència. En el pilot, llista revisada per producció.',
+    'Desenvolupament a mida', 'Enllaçar el moviment i la necessitat de fabricació i crear un avís únic per ordre i incidència. Si el mòdul encara no està disponible, Producció revisa la previsió i registra les ordres afectades. Compres anota l’acció acordada.',
     'Retardar una compra i bloquejar un lot. Avisar només les ordres que en depenen.'],
   'HU-06': ['Recepcions parcials i incidències', 5, 'Comanda, albarà, lot, quantitat rebuda, saldo i incidència.',
     ['MOD','Inventari gestiona la recepció per fases. Cal provar el saldo pendent i configurar la quarantena en cas de diferència.','O3 O11'],
@@ -191,16 +191,16 @@ export const resultRows = groups.map(group => {
 export const result = { odoo: weighted(resultRows, 2), bc: weighted(resultRows, 3) }
 
 export const parameters = [
-  ['Mestres', 'Inventari i Compres', 'Producte, referència interna, unitat kg, control per lots, proveïdor i termini.', 'Depurar el full. Importar primer en pilot i quadrar les quantitats per article, ubicació i lot.'],
-  ['Reposició', 'Inventari · Reposició', 'Ruta Comprar. Revisió manual. Mínim, màxim i múltiple per article.', 'Exemple de prova: mínim 500 kg, màxim 1.200 kg i múltiple 100 kg. Ajustar amb consum i termini reals.'],
-  ['Compres', 'Compres i Studio', 'Alternatives de compra, fitxa aplicable, motiu de selecció, aprovador i suplent.', 'Llindar de pilot de 2.000 € per a una segona aprovació. Direcció ha de validar-lo.'],
+  ['Mestres', 'Inventari i Compres', 'Crear articles amb referència interna, unitat en kg, seguiment per lots, proveïdor i termini.', 'Importar una mostra i quadrar les quantitats per article, ubicació i lot amb els fulls d’origen.'],
+  ['Reposició', 'Inventari · Reposició', 'Ruta Comprar amb activació manual. Per a l’article de prova, mínim de 500 kg, màxim de 1.200 kg i múltiple de 100 kg.', 'Comprovar la proposta de compra amb l’estoc previst. Ajustar els llindars al consum i als terminis reals abans de l’arrancada.'],
+  ['Compres', 'Compres i Studio', 'Activar les ofertes alternatives i registrar la fitxa aplicable i el motiu de selecció. Assignar un aprovador i un suplent. Provar una segona aprovació a partir de 2.000 €.', 'Intentar confirmar una sol·licitud pendent i comprovar que queda bloquejada. Direcció ha de validar el llindar.'],
   ['Recepció', 'Inventari · Magatzems', 'Entrada → Qualitat → Estoc. Quarantena separada. Lliurament posterior per al saldo.', 'Permetre reservar des d’Estoc. Provar que la ruta i els permisos impedixen alliberar lots pendents.'],
-  ['Qualitat', 'Qualitat · Punts de control', 'Control en cada recepció amb els criteris de la fitxa vigent, mesures i evidència.', 'Qualitat fixa els límits. El mòdul desa la revisió i els criteris aplicats al lot.'],
+  ['Qualitat', 'Qualitat · Punts de control', 'Aplicar un control als lots de mostra en l’operació d’inspecció. Registrar les mesures i l’evidència amb els límits que determine Qualitat.', 'Comprovar que el lot queda bloquejat fins a la decisió de Qualitat. Provar que l’adaptació conserva la versió i els límits aplicats.'],
   ['Rols i avisos', 'Configuració i Studio', 'Producció planifica, compres tramita, magatzem rep i qualitat accepta o rebutja.', 'Activar avisos en alliberament. Provar l’avís de risc per ordre amb identificador únic de la incidència.'],
 ]
 
 export const pilot = [
-  ['Reposició', 'Amb estoc lliure de 800 kg, una entrada confirmada de 100 kg i una demanda total de 600 kg (200 kg reservats), queden 300 kg previstos. Amb els valors proposats, la compra suggerida és de 900 kg. El material en quarantena queda fora.'],
+  ['Reposició', 'Partim de 800 kg aptes en estoc, incloent-hi 200 kg ja reservats. Dins del termini arriben 100 kg i la demanda total és de 600 kg, incloses les reserves. L’estoc previst és de 300 kg. La regla ha de proposar comprar 900 kg per arribar als 1.200 kg. El material en quarantena queda fora del càlcul.'],
   ['Recepció i qualitat', 'Rebre 60 de 100 unitats. Mantindre 40 pendents. Inspeccionar el lot rebut amb la fitxa vigent i provar els tres estats: pendent, rebutjat i acceptat.'],
   ['Retard i reemplaçament', 'Simular un retard, comprovar l’avís per ordre i substituir només el saldo de la compra original amb autorització.'],
   ['Acceptació del pilot', 'Producció, compres, magatzem i qualitat validen les proves. Comparar estoc inicial i final per lot i revisar el registre d’aprovacions.'],
