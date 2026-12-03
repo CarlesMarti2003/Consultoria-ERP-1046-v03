@@ -65,7 +65,6 @@ export function ProjectOverview() {
         <p className="page-label">Indústria ceràmica · Onda</p>
         <h1 tabIndex={-1}>{clientLogo}</h1>
         <p className="page-intro-copy">Fabricant de taulells amb 64 persones. El projecte analitza com coordinar l’aprovisionament de matèries primeres.</p>
-        <a className="text-link case-index-link" href={sectionHref('projecte', 'apartats')}>Anar a l’índex del projecte ↓</a>
       </div>
       <img className="case-intro-image" src={import.meta.env.BASE_URL + 'images/ceramica-illustrativa.png'} alt="" width="1672" height="941" />
     </header>
