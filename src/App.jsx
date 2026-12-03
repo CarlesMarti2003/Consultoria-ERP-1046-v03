@@ -119,18 +119,27 @@ const serviceOfferings = [
   { title:'Planificació de la implantació', description:'Definim les fases, els responsables i les comprovacions que caldrà preparar per al canvi de sistema.', result:'Proposta de fases i validacions.' },
 ]
 function Services() {
-  const items = [...serviceOfferings.map(({ title }, index) => ['servei-' + (index + 1), title]), ['com-es-concreta', 'Com es concreta']]
-  return <><PageIntro page="serveis" title="Serveis de consultoria ERP" image="serveis-consultoria" items={items}>Analitzem el treball de cada departament i preparem una proposta perquè l’empresa puga avaluar una solució adequada.</PageIntro>
-    <section className="section-space services-band">
-      <div className="wrap service-catalogue">
-        {serviceOfferings.map((item, index) => <article key={item.title} id={'servei-' + (index + 1)}>
-          <h2>{item.title}</h2>
-          <p>{item.description}</p>
-          <p className="service-result"><strong>Resultat del treball</strong>{item.result}</p>
-        </article>)}
+  const sectionTitle = 'Àrees de treball'
+  return <>
+    <PageIntro page="serveis" title="Serveis de consultoria ERP" image="serveis-consultoria" items={[[ 'arees-treball', sectionTitle ]]}>
+      Analitzem el treball de cada departament i preparem una proposta perquè l’empresa puga avaluar una solució adequada.
+    </PageIntro>
+    <section id="arees-treball" className="section-space services-band" aria-labelledby="service-catalogue-title">
+      <div className="wrap">
+        <header className="service-catalogue-intro">
+          <h2 id="service-catalogue-title">{sectionTitle}</h2>
+          <p id="com-es-concreta">El treball amb Ceràmica Riu Sec mostra les activitats que revisem, els problemes detectats i la proposta que estem desenvolupant.</p>
+          <a className="text-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
+        </header>
+        <div className="service-catalogue">
+          {serviceOfferings.map((item, index) => <article key={item.title} id={'servei-' + (index + 1)}>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <p className="service-result"><strong>Resultat del treball</strong>{item.result}</p>
+          </article>)}
+        </div>
       </div>
     </section>
-    <section id="com-es-concreta" className="section-space project-brief"><div className="wrap split-section"><h2>Com es concreta</h2><div className="body-copy"><p>El treball amb Ceràmica Riu Sec mostra les activitats que revisem, els problemes detectats i la proposta que estem desenvolupant.</p><a className="text-link next-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a></div></div></section>
   </>
 }
 
