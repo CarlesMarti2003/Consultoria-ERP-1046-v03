@@ -60,7 +60,7 @@ function Header({ page }) {
       </button>
       <nav id="main-navigation" className="main-navigation" aria-label="Navegació principal" data-open={menuOpen}>
         <ul role="list">{navigation.map((item) => <li key={item.page}>
-          <a href={item.href} className={item.page === 'contacte' ? 'nav-contact' : undefined}
+          <a href={item.href}
             aria-current={page === item.page ? 'page' : item.page === 'casos' && isProject ? 'location' : undefined}
             onClick={() => {
               if (menuOpen && item.href === window.location.hash) {
@@ -78,7 +78,7 @@ function Header({ page }) {
 
 function Home() {
   return <>
-    <PageIntro page="inici" title="Consultoria ERP per a la teua empresa" image="nexe"
+    <PageIntro page="inici" title="Consultoria ERP per a la teua empresa" image="consultoria-industrial"
       items={[[ 'projecte-destacat', 'Ceràmica Riu Sec' ], [ 'serveis-nexe', 'Serveis' ], [ 'equip-nexe', 'L’equip' ]]}>
       Analitzem els processos i definim què necessita el teu negoci abans de triar una solució ERP.
     </PageIntro>
@@ -164,7 +164,7 @@ function Cases() {
 function Consultancy() {
   return (
     <>
-      <PageIntro page="consultora" title="L’equip de Nexe" indexTitle="Membres de l’equip" items={team.map(({ name }, index) => ['membre-' + (index + 1), name])}>
+      <PageIntro page="consultora" title="L’equip de Nexe" image="equip-nexe" indexTitle="Membres de l’equip" items={team.map(({ name }, index) => ['membre-' + (index + 1), name])}>
         Som quatre estudiants d’Enginyeria Informàtica i Matemàtica Computacional. Estudiem com treballa l’empresa, identifiquem on es perd informació i definim què hauria de resoldre una solució ERP.
       </PageIntro>
       <section className="section-space team-section" aria-label="Funcions de l’equip">
@@ -203,7 +203,7 @@ function Contact() {
   }
 
   return <>
-    <PageIntro page="contacte" title="Contacte" items={[[ 'responsable-contacte', 'Responsable de contacte' ], [ 'formulari-contacte', 'Formulari de prova' ]]}>Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
+    <PageIntro page="contacte" title="Contacte" image="contacte-nexe" items={[[ 'responsable-contacte', 'Responsable de contacte' ], [ 'formulari-contacte', 'Formulari de prova' ]]}>Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
     <section className="section-space">
       <div className="wrap contact-editorial">
         <div id="responsable-contacte"><h2>Héctor Balaguer Romero</h2><p>Gerent i responsable de relació amb clients.</p><a className="text-link next-link" href="#/consultora">Conéixer l’equip</a></div>
