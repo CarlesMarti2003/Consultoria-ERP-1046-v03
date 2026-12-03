@@ -78,12 +78,9 @@ html { scroll-padding-top: calc(var(--site-header-height) + 1rem); }
 .home-section-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.5rem; }
 .home-offering-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2rem; }
 .home-offering-grid p { margin-top: .5rem; font-size: .92rem; }
-.services-band { background: var(--color-dark); color: var(--color-on-dark); border-block: 1px solid var(--color-dark-line); }
-.services-band article { border-top: 1px solid var(--color-dark-line); padding-top: 1rem; }
-.services-band article p { color: var(--color-on-dark-muted); }
-.services-band .text-link,.service-result strong { color: var(--color-copper); }
-.services-band .text-link:hover { color: var(--color-on-dark); }
-.services-band a:focus-visible { outline-color: var(--color-copper); }
+.services-band { border-block: 1px solid var(--color-line); }
+.services-band article { border-top: 1px solid var(--color-line); padding-top: 1rem; }
+.services-band article p,.service-catalogue-intro p { color: var(--color-muted); }
 .home-featured-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
 .home-featured h2 { font-size: 2.3rem; margin-block: .7rem 1rem; }
 .home-featured h2 a:hover,.client-case-copy h2 a:hover { color: var(--color-accent); text-decoration: underline; }
@@ -100,12 +97,12 @@ dd { margin: .3rem 0 0; }
 .home-contact p { color: var(--color-muted); margin-top: .5rem; }
 .service-catalogue-intro { margin-bottom: clamp(1.35rem,3vw,2rem); }
 .service-catalogue-intro h2 { font-size: clamp(2.15rem,4vw,3.5rem); }
-.service-catalogue-intro p { margin-top: .65rem; color: var(--color-on-dark-muted); }
+.service-catalogue-intro p { margin-top: .65rem; }
 .service-catalogue-intro .text-link { min-height: 44px; margin-top: .25rem; }
 .service-catalogue { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; }
 .service-catalogue h3 { font-family: var(--font-editorial); font-size: 1.6rem; font-weight: 400; letter-spacing: -.025em; margin-bottom: .65rem; }
 .service-result { margin-top: 1rem; }
-.service-result strong { display: block; font-weight: 600; font-size: .85rem; }
+.service-result strong { display: block; color: var(--color-accent); font-weight: 600; font-size: .85rem; }
 .split-section { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
 .body-copy,.info-copy { color: var(--color-muted); }
 .body-copy p + p,.info-copy p + p { margin-top: 1rem; }
