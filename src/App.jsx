@@ -318,7 +318,7 @@ export default function App() {
   </>
   return <><Header page={page} /><main id="main-content">
     {isProject ? <div className="wrap">
-      <ProjectBreadcrumbs page={page} />
+      {section && <ProjectBreadcrumbs page={page} />}
       <div className="project-body">{content}{section && <ProjectPager page={page} section={section} />}</div>
     </div> : content}
   </main><Footer /></>
