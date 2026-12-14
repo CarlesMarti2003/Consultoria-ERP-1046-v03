@@ -48,7 +48,7 @@ function ProcessDiagram({ title, image, model, caption, textHref, textLabel }) {
     <p>{caption}</p>
     <div className="model-links">
       <button type="button" className="action-link" ref={opener} onClick={openDiagram} aria-haspopup="dialog">Obrir el diagrama</button>
-      <a className="text-link" href={imageUrl} download>Descarregar PNG</a>
+      <a className="text-link" href={imageUrl} download>Descarregar {image.file.endsWith('.svg') ? 'SVG' : 'PNG'}</a>
       <a className="text-link" href={modelUrl(model)} download>Descarregar BPMN editable</a>
       <a className="text-link" href={textHref}>{textLabel}</a>
     </div>
@@ -179,8 +179,8 @@ export function ImprovementPage({ section }) {
       <a className="text-link next-link" href={sectionHref('requisits', 'tasques-erp')}>Veure quines tasques necessiten l’ERP</a>
     </section>}
     {section === 'model-proposat' && <section id="model-proposat" className="section-space wrap">
-      <ProcessDiagram title="Model TO-BE" caption="Model BPMN 2.0 de la proposta, pendent d’implantació. Les tasques amb l’etiqueta «ERP» tenen suport del sistema."
-        image={{ file: 'to-be-diagrama.png', width: 9000, height: 3918, alt: 'Model TO-BE d’aprovisionament amb producció, compres, magatzem, qualitat, suport ERP i proveïdors.' }}
+      <ProcessDiagram title="Model TO-BE" caption="Model BPMN 2.0 de la proposta, pendent d’implantació. Els carrils indiquen el departament responsable. La icona de persona identifica les tasques d’usuari amb suport ERP i els engranatges, les tasques automàtiques."
+        image={{ file: 'to-be-diagrama.svg', width: 6870, height: 2270, alt: 'Model TO-BE d’aprovisionament amb els quatre carrils de producció, compres, magatzem i qualitat, i el participant extern proveïdors.' }}
         model="to-be.bpmn" textHref={sectionHref('millora', 'recorregut')} textLabel="Llegir el recorregut proposat" />
     </section>}
   </>
@@ -238,3 +238,4 @@ export function RequirementsPage({ section }) {
     </section>}
   </>
 }
+
