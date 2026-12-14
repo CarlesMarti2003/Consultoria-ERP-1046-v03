@@ -70,7 +70,7 @@ export function SelectionPage({ section }) {
         <ul className="download-list" role="list">{files.map(([title,description,links]) =>
           <li key={title}><div><h3>{title}</h3><p>{description}</p></div>
             <div className="selection-downloads">
-              {links.map(([file,format]) => <a key={file} className="text-link" href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + revision} download aria-label={`Descarregar ${title} en format ${format}`}>{format}</a>)}
+              {links.map(([file,format]) => <a key={file} className="text-link" href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + (file.startsWith('ROI-') ? '?v=roi-horizon-linked-20261214' : revision)} download aria-label={`Descarregar ${title} en format ${format}`}>{format}</a>)}
             </div>
           </li>
         )}</ul>

@@ -86,7 +86,7 @@ function Home() {
     <section id="projecte-destacat" className="section-space home-featured">
       <div className="wrap home-featured-grid">
         <div>
-          <p className="page-label">Projecte en curs</p>
+          <p className="page-label">Projecte destacat</p>
           <h2><a href={projectBase}>Ceràmica Riu Sec</a></h2>
           <p>Revisem l’aprovisionament de matèries primeres d’un fabricant de taulells d’Onda, des del pla de fabricació fins al registre del material acceptat.</p>
           <nav className="home-project-links" aria-label="Accessos a Ceràmica Riu Sec">
