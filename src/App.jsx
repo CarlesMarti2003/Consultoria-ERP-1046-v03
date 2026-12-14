@@ -1,4 +1,5 @@
 import { SelectionPage } from './SelectionPage.jsx'
+import { CompletionPage } from './CompletionPage.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { caseStudies, team } from './content.js'
 import { ImprovementPage, ProcessPage, RequirementsPage } from './Practice4.jsx'
@@ -18,6 +19,7 @@ const titles = {
   millora: 'Proposta de millora',
   requisits: 'Requisits ERP',
   seleccio: 'Selecció ERP',
+  resultats: 'Resultats i fonts',
   consultora: 'Equip',
   contacte: 'Contacte',
   privacitat: 'Privacitat',
@@ -314,6 +316,7 @@ export default function App() {
     {page === 'millora' && <ImprovementPage section={section} />}
     {page === 'requisits' && <RequirementsPage section={section} />}
     {page === 'seleccio' && <SelectionPage section={section} />}
+    {page === 'resultats' && <CompletionPage section={section} />}
     {page === 'consultora' && <Consultancy />}
     {page === 'contacte' && <Contact />}
     {page === 'privacitat' && <Privacy />}
@@ -324,3 +327,4 @@ export default function App() {
     {isProject ? <div className="project-body">{content}{section && <ProjectPager page={page} section={section} />}</div> : content}
   </main><Footer /></>
 }
+

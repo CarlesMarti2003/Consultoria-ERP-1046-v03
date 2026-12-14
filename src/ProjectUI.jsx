@@ -126,6 +126,10 @@ export function ProjectOverview() {
         <article id="abast"><h2>L’abast</h2><p>De la necessitat de producció al registre del material acceptat. La fabricació i el pagament queden fora.</p></article>
       </section>
     </Opening>
+    <section className="section-space wrap completion-content" aria-labelledby="metode-projecte">
+      <div><h2 id="metode-projecte">Com hem treballat</h2><p>Hem seguit una aproximació BPR: descriure el procés actual i modelar l’AS-IS, diagnosticar els problemes, proposar el TO-BE i traduir-lo en requisits. Després hem comparat dues ofertes ERP simulades amb els mateixos criteris, analitzat el GAP i preparat la configuració i les proves del pilot.</p></div>
+      <div><h2>Solució i resultats esperats</h2><p>Proposem un pilot amb Odoo per compartir necessitats, existències, compres i qualitat. Esperem reduir urgències, evitar còpies de dades i impedir l’ús de lots pendents o rebutjats. Són resultats previstos: encara no s’ha implantat el sistema ni s’han mesurat millores operatives.</p><a className="text-link" href={sectionHref('resultats', 'conclusions')}>Llegir les conclusions i les limitacions</a></div>
+    </section>
     <section id="apartats" className="section-space wrap">
       <h2 id="project-index-title">Explora el projecte</h2>
       <nav className="project-index" aria-labelledby="project-index-title">
@@ -141,3 +145,4 @@ export function ProjectOverview() {
     </section>
   </>
 }
+

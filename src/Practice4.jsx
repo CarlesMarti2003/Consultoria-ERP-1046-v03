@@ -12,7 +12,7 @@ const pans = [
   { label: 'Moure a la dreta', symbol: '→', x: 1, y: 0 },
 ]
 
-function ProcessDiagram({ title, image, model, caption, textHref, textLabel }) {
+function ProcessDiagram({ title, image, model, caption, textHref, textLabel, figureNumber }) {
   const imageUrl = modelUrl(image.file)
   const id = useId()
   const dialog = useRef(null)
@@ -45,16 +45,16 @@ function ProcessDiagram({ title, image, model, caption, textHref, textLabel }) {
   const ready = loaded && !failed
   return <div className="model-access">
     <h2>{title}</h2>
-    <p>{caption}</p>
     <div className="model-links">
       <button type="button" className="action-link" ref={opener} onClick={openDiagram} aria-haspopup="dialog">Obrir el diagrama</button>
       <a className="text-link" href={imageUrl} download>Descarregar {image.file.endsWith('.svg') ? 'SVG' : 'PNG'}</a>
       <a className="text-link" href={modelUrl(model)} download>Descarregar BPMN editable</a>
       <a className="text-link" href={textHref}>{textLabel}</a>
     </div>
-    <div className="model-preview">
+    <figure className="model-preview">
       <img src={imageUrl} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-    </div>
+      <figcaption>Figura {figureNumber}. {title}. {caption}</figcaption>
+    </figure>
     <dialog ref={dialog} className="diagram-dialog" aria-labelledby={id} onClose={() => {
       setOpen(false)
       opener.current?.focus()
@@ -138,7 +138,7 @@ export function ProcessPage({ section }) {
       <p className="table-help">Desplaça la taula horitzontalment per veure totes les columnes.</p>
       <div className="table-scroll" role="region" aria-label="Problemes i millores per activitat" tabIndex={0}>
         <table className="work-table">
-          <caption>Resum dels problemes detectats i les millores proposades</caption>
+          <caption>Taula 1. Resum dels problemes detectats i les millores proposades</caption>
           <thead><tr><th scope="col">Activitat</th><th scope="col">Problema</th><th scope="col">Decisió</th><th scope="col">Millora</th><th scope="col">Categories BPR</th></tr></thead>
           <tbody>{analysis.map((item, index) => <tr key={item.id}>
             <th scope="row"><a href={sectionHref('proces', 'activitat-' + (index + 1))}>{item.id} - {item.step}</a></th>
@@ -148,7 +148,7 @@ export function ProcessPage({ section }) {
       </div>
     </section>}
     {section === 'model-actual' && <section id="model-actual" className="section-space wrap">
-      <ProcessDiagram title="Model AS-IS" caption="Diagrama del recorregut actual, amb els departaments i els intercanvis amb proveïdors."
+      <ProcessDiagram figureNumber={1} title="Model AS-IS" caption="Diagrama del recorregut actual, amb els departaments i els intercanvis amb proveïdors."
         image={{ file: 'as-is-diagrama.png', width: 7998, height: 3870, alt: 'Procés d’aprovisionament actual amb els carrils de producció, compres, magatzem i qualitat.' }}
         model="as-is.bpmn" textHref={sectionHref('proces', 'activitats')} textLabel="Llegir les activitats i decisions" />
     </section>}
@@ -179,7 +179,7 @@ export function ImprovementPage({ section }) {
       <a className="text-link next-link" href={sectionHref('requisits', 'tasques-erp')}>Veure quines tasques necessiten l’ERP</a>
     </section>}
     {section === 'model-proposat' && <section id="model-proposat" className="section-space wrap">
-      <ProcessDiagram title="Model TO-BE" caption="Model BPMN 2.0 de la proposta, pendent d’implantació. Els carrils indiquen el departament responsable. La icona de persona identifica les tasques d’usuari amb suport ERP i els engranatges, les tasques automàtiques."
+      <ProcessDiagram figureNumber={2} title="Model TO-BE" caption="Model BPMN 2.0 de la proposta, pendent d’implantació. Els carrils indiquen el departament responsable. La icona de persona identifica les tasques d’usuari amb suport ERP i els engranatges, les tasques automàtiques."
         image={{ file: 'to-be-diagrama.svg', width: 6870, height: 2270, alt: 'Model TO-BE d’aprovisionament amb els quatre carrils de producció, compres, magatzem i qualitat, i el participant extern proveïdors.' }}
         model="to-be.bpmn" textHref={sectionHref('millora', 'recorregut')} textLabel="Llegir el recorregut proposat" />
     </section>}
@@ -200,6 +200,7 @@ function StoryReferences({ ids }) {
 export function RequirementsPage({ section }) {
   return <>
     <ProjectSectionIntro page="requisits" section={section}>Històries d’usuari, dades diferencials i cobertura de les tasques del procés proposat.</ProjectSectionIntro>
+    <div className="wrap requirements-download"><a className="text-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Requisits-ERP-Ceramica-Riu-Sec.pdf?v=final-20261214'} download>Descarregar els requisits funcionals i de dades (PDF)</a></div>
     {section === 'histories' && <section id="histories" className="section-space wrap">
       <p className="requirements-note">Les històries HU-05 i HU-07 descriuen particularitats que cal verificar en els productes avaluats.</p>
       <div className="requirement-groups">{requirementGroups.map((group) => <section id={group.id} key={group.id} className="requirement-group">
@@ -219,7 +220,7 @@ export function RequirementsPage({ section }) {
       <p className="table-help">Desplaça la taula horitzontalment per veure totes les columnes.</p>
       <div className="table-scroll" role="region" aria-label="Dades diferencials del procés" tabIndex={0}>
         <table className="work-table">
-          <caption>Dades específiques de qualitat i de planificació</caption>
+          <caption>Taula 2. Dades específiques de qualitat i de planificació</caption>
           <thead><tr><th scope="col">Dada i camps necessaris</th><th scope="col">Origen i ús en el procés</th><th scope="col">Històries</th></tr></thead>
           <tbody>{differentialData.map((item) => <tr key={item.name}><th scope="row">{item.name}<small>{item.fields}</small></th><td><strong>{item.source}.</strong> {item.use}</td><td><StoryReferences ids={item.stories.match(/HU-\d+/g)} /></td></tr>)}</tbody>
         </table>
@@ -230,7 +231,7 @@ export function RequirementsPage({ section }) {
       <p className="table-help">Desplaça la taula horitzontalment per veure totes les columnes.</p>
       <div className="table-scroll" role="region" aria-label="Tasques amb suport ERP" tabIndex={0}>
         <table className="work-table">
-          <caption>Relació entre les tasques del TO-BE i les històries d’usuari</caption>
+          <caption>Taula 3. Relació entre les tasques del TO-BE i les històries d’usuari</caption>
           <thead><tr><th scope="col">Pas i tasca</th><th scope="col">Responsable</th><th scope="col">Tipus de tasca</th><th scope="col">Històries</th></tr></thead>
           <tbody>{erpTasks.map((task) => <tr key={task.id}><th scope="row">{task.step} - {task.label}</th><td>{task.owner}</td><td>{task.kind}</td><td><StoryReferences ids={userStories.filter((story) => story.taskRefs.includes(task.id)).map((story) => story.id)} /></td></tr>)}</tbody>
         </table>

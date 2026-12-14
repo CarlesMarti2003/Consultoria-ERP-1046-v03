@@ -42,6 +42,13 @@ export const projectNavigation = [
       ['parametritzacio', 'Parametrització bàsica'],
     ],
   },
+  {
+    page: 'resultats', label: 'Resultats i fonts', href: projectBase + '/resultats',
+    description: 'Consulta les conclusions, les lliçons apreses, les limitacions i les fonts.',
+    sections: [
+      ['conclusions', 'Resultats i lliçons apreses'], ['referencies', 'Referències'],
+    ],
+  },
 ]
 
 export const legalNavigation = [
@@ -110,3 +117,4 @@ export function readRoute(hash = window.location.hash) {
   if (page === 'projecte' && ['abast', 'apartats'].includes(target)) return { page, section: '', target }
   return { page, section: defaultSection, target: point }
 }
+

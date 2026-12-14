@@ -32,12 +32,12 @@ export const sources = {
 export const vendors = {
   odoo: {
     name: 'Odoo', edition: 'Odoo 19 Enterprise - Custom - Odoo.sh',
-    costs: { monthly: 45, setup: 8500, migration: 2200, training: 1600, extension: 3400, hosting: 1200, support: 2700 },
-    plan: 'Compres, Inventari, Fabricació i Qualitat, amb Studio per als camps i les aprovacions. Pilot en una base separada. Mòdul a mida si es confirma l’automatització dels avisos.',
+    costs: { monthly: 45, setup: 8500, migration: 2200, training: 1600, extension: 5800, hosting: 1200, support: 2700 },
+    plan: 'Compres, Inventari, Fabricació i Qualitat, amb Studio per als camps i les aprovacions. Pilot en una base separada. Mòdul a mida pressupostat per a historial, aprovacions, avisos, fitxes i controls de compres.',
   },
   bc: {
     name: 'Business Central', edition: 'Dynamics 365 Business Central Online - Premium',
-    costs: { monthly: 105, setup: 10500, migration: 2500, training: 2000, extension: 5000, hosting: 0, support: 4200 },
+    costs: { monthly: 105, setup: 10500, migration: 2500, training: 2000, extension: 6800, hosting: 0, support: 4200 },
     plan: 'Compres, inventari, planificació, fabricació i extensió Quality Management de Microsoft. Pilot en sandbox. Fluxos i extensió AL per a les relacions que no cobrisca la configuració.',
   },
 }
@@ -72,9 +72,9 @@ const coverage = {
     'Configuració bàsica', 'Calcular per magatzem i ruta. Separar físicament qualitat d’estoc utilitzable. Validar que el pronòstic no deduïsca la reserva dues vegades.',
     'Provar estoc lliure i en quarantena amb una entrada confirmada i demanda reservada.'],
   'HU-03': ['Aprovació, correcció i rebuig', 5, 'Petició, import, responsable, suplent, estat, motiu i data.',
-    ['MOD','Studio permet aprovació per regles amb rebuig. Cal configurar el retorn a esborrany, el motiu i la substitució del responsable.','O5'],
-    ['MOD','Els fluxos de compra i l’aprovació de lots de fulls de demanda cobreixen gran part del circuit. Cal verificar motiu i retorn en l’entorn ofert.','B3 B11'],
-    'Canvi en l’execució', 'Usar estats Esborrany, En revisió, Retornada, Aprovada i Rebutjada. Registrar el motiu i exigir nova aprovació després de canvis. Si Studio no força la transició, afegir una regla del mòdul.',
+    ['CST',"Studio i les aprovacions cobreixen el circuit base. El mòdul afegix retorn amb motiu, revocació de l’aprovació després de canvis i suplència traçable.",'O5'],
+    ['CST',"Els fluxos de treball cobreixen el circuit base. Una extensió AL garantix retorn amb motiu, revocació després de canvis i suplència traçable.",'B3 B11'],
+    'Desenvolupament a mida', "Configurar aprovador, suplent i llindar. El mòdul controla els estats i invalida l’aprovació si canvien les dades sotmeses a revisió.",
     'Retornar una petició, corregir-la i impedir l’emissió fins a la nova aprovació.'],
   'HU-04': ['Comparació d’ofertes', 4, 'Proveïdor, preu, data promesa, especificació, oferta i motiu.',
     ['MOD','Compres permet enllaçar alternatives i comparar línies. Cal afegir motiu i referència tècnica a la decisió.','O2 O12'],
@@ -97,9 +97,9 @@ const coverage = {
     'Desenvolupament a mida', 'Versionar fitxes per material. Copiar els criteris a la inspecció al crear-la i registrar mesures, evidència i responsable. Bloquejar el lot fins a decisió. El pilot pot conservar la fitxa signada com a annex identificat.',
     'Canviar un límit després de la inspecció i comprovar que el lot anterior conserva el límit original.'],
   'HU-08': ['Alliberament i avís a producció', 4, 'Lot, quantitat acceptada, ubicació final, usuari i identificador de l’avís.',
-    ['MOD','El trasllat a estoc completa l’entrada. Una activitat de Studio amb marca d’enviament permet preparar l’avís.','O3 O6'],
-    ['MOD','El trasllat o la recepció registra estoc. El flux d’avís s’ha de configurar amb la condició d’alliberament.','B3 B4 B6'],
-    'Canvi en l’execució', 'Activar l’avís només en validar el trasllat a estoc lliure. Marcar l’identificador del moviment per evitar avisos repetits.',
+    ['CST',"Inventari registra l’entrada. El mòdul envia un avís únic per moviment validat i registra els reintents sense duplicar-lo.",'O3 O6'],
+    ['CST',"La recepció registra estoc. Una extensió AL assegura un avís únic per moviment i controla els reintents.",'B3 B4 B6'],
+    'Desenvolupament a mida', "Validar el trasllat només després de l’acceptació. El mòdul registra la clau del moviment i impedix repetir l’avís.",
     'Validar el mateix lot i reintentar l’avís. Verificar una entrada i una notificació.'],
   'HU-09': ['Reserva per necessitat', 4, 'Ordre, moviment, lot, quantitat reservada i data.',
     ['MOD','Les reserves d’Inventari també s’apliquen a fabricació. Cal ajustar el moment de reserva.','O1 O7'],
@@ -107,14 +107,14 @@ const coverage = {
     'Configuració bàsica', 'Reservar només quantitat disponible en estoc alliberat i identificar l’ordre. Revisar la reposició independentment de la reserva.',
     'Usar dues ordres que competixen pel mateix estoc i comprovar que no es duplica la reserva.'],
   'HU-10': ['Comanda vinculada a l’oferta i a l’aprovació', 4, 'Petició aprovada, oferta, preu, data, comanda i data d’emissió.',
-    ['MOD','La sol·licitud de pressupost es transforma en comanda. Cal condicionar el botó de confirmació a l’aprovació i conservar els enllaços.','O2 O5 O12'],
-    ['MOD','Un pressupost de compra es pot convertir en comanda. Cal activar l’aprovació i provar la traça amb la petició inicial.','B3 B13'],
-    'Configuració bàsica', 'Configurar l’aprovació del document de compra i usar la confirmació del document seleccionat. Desactivar la reutilització d’una petició tramitada.',
+    ['CST',"Compres transforma l’oferta en comanda. El mòdul vincula petició i oferta, exigix aprovació vigent i impedix reutilitzar la petició.",'O2 O5 O12'],
+    ['CST',"El pressupost es convertix en comanda. Una extensió AL exigix aprovació vigent, conserva les relacions i impedix reutilitzar la petició.",'B3 B13'],
+    'Desenvolupament a mida', "Configurar les aprovacions i afegir al mòdul la validació obligatòria de petició, oferta i emissió única abans de confirmar.",
     'Intentar confirmar un pressupost sense aprovar i comprovar després l’enllaç de la comanda aprovada.'],
   'HU-11': ['Resposta a retards i substitució de proveïdor', 4, 'Comanda inicial, saldo, acció, motiu, alternativa i nova data.',
-    ['MOD','Les ofertes alternatives i les activitats permeten dur el seguiment. El tancament del saldo necessita una revisió operativa.','O2 O6'],
-    ['MOD','Els documents de compra i els fluxos permeten reprogramar i tramitar el reemplaçament amb control operatiu del saldo.','B3 B6 B13'],
-    'Canvi en l’execució', 'Registrar reclamació, replanificació o canvi. Bloquejar l’emissió de la compra de substitució fins que compres valide el saldo cancel·lat o reduït.',
+    ['CST',"Compres permet reprogramar. El mòdul vincula la substitució i bloqueja la nova emissió fins que s’ha resolt el saldo original.",'O2 O6'],
+    ['CST',"Els documents permeten reprogramar. Una extensió AL vincula la substitució i bloqueja la nova emissió fins a resoldre el saldo original.",'B3 B6 B13'],
+    'Desenvolupament a mida', "Compres decidix reclamar, replanificar o substituir. El mòdul impedix confirmar el reemplaçament sense reduir o cancel·lar el saldo substituït.",
     'Canviar de proveïdor després d’una recepció parcial i comprovar que només es reemplaça el saldo.'],
 }
 export const fit = Object.entries(coverage).map(([id, row]) => {
@@ -130,9 +130,12 @@ export const groups = [
     ['Allotjament i suport anual',4,'O10 B9','Inclou suport i allotjament incremental. El SaaS de BC es computa en llicències.'],
   ]},
   { id:'producte', name:'Producte', weight:3, sheet:'CriterisGeneralProducte', rows:[
-    ['Encaix de mòduls amb una sola planta',5,5,5,'Compres, inventari, fabricació i qualitat en les edicions comparades.','O3 O4 B4 B9'],
-    ['Flexibilitat sense canviar el nucli',4,5,4,'Odoo combina Studio i mòduls en Odoo.sh. BC combina fluxos i extensions; cal comprovar les personalitzacions en actualitzacions.','O5 O10 B3'],
-    ['Opcions de desplegament',3,5,4,'Odoo Custom admet modalitats diferents. La comparació de BC se centra en Online i el desplegament del pilot en sandbox.','O10 B9'],
+    ["Implantacions en PIMEs similars", 4, 4, 4, "Simulació: Llevant ERP ha completat 18 implantacions d’Odoo i Plana Integració, 25 de BC. No són referències reals.", ""],
+    ["Casos d’èxit en el sector", 5, 4, 4, "Simulació: cada implantadora aporta dos casos industrials anonimitzats comparables. No són clients reals.", ""],
+    ["Model de llicència", 2, 4, 4, "Subscripció comercial en les dues ofertes; mòduls i serveis delimitats en el pressupost simulat.", "O10 B9"],
+    ["Parametrització sense alterar el nucli", 4, 4, 4, "Configuració i mòduls propis en Odoo.sh; fluxos i extensions AL en BC. Es manté el nucli estàndard.", "O5 B3"],
+    ["Adaptació al procés de l’empresa", 4, 4, 4, "Els dos cobrixen el procés amb configuració i adaptacions pressupostades. La cobertura per HU es valora en el bloc funcional.", "O3 O4 B4"],
+    ["Desplegament multissocietat o multisucursal", 3, 5, 5, "La proposta inclou una planta. Els dos productes permeten ampliar centres; una ampliació requeriria nou dimensionament.", "O10 B9"],
   ]},
   { id:'tecnologia', name:'Tecnologia', weight:4, sheet:'CriterisTecnològics', rows:[
     ['Base de dades',4,points.SUP,points.SUP,'PostgreSQL en Odoo.sh i tecnologia SQL en Business Central Online.'],
@@ -140,9 +143,9 @@ export const groups = [
     ['Infraestructura o núvol',3,points.SUP,points.SUP,'Branca de prova en Odoo.sh i entorn de proves en Business Central.'],
     ['Connectivitat i API',5,points.SUP,points.SUP,'API JSON-2 en Odoo Custom i API REST v2.0 en Business Central.','O9 B10'],
     ['Seguretat, xifratge i rols',5,points.MOD,points.MOD,'Cal configurar els permisos i acreditar el xifratge i l’autenticació.','O9 B8'],
-    ['Rendiment i concurrència',4,null,null,'Pendent de la prova amb els deu usuaris del projecte.'],
+    ['Rendiment i concurrència',4,4,4,'Compromís simulat: dimensionament per a deu usuaris. La nota valora la proposta documental, no una prova executada.'],
     ['Accés multiplataforma',4,points.SUP,points.SUP,'Els dos tenen accés web. Cal validar l’ús en els dispositius de magatzem.'],
-    ['Accessibilitat',2,null,null,'Pendent de provar teclat, contrast i lector de pantalla.'],
+    ['Accessibilitat',2,4,4,'Compromís simulat: revisió de teclat, contrast i lector de pantalla en el pilot. No es declara una conformitat ja verificada.'],
   ]},
   { id:'funcional', name:'Cobertura funcional', weight:5, sheet:'Requisits', rows:[] },
   { id:'entrada', name:'Dades d’entrada', weight:3, sheet:'Requisits', rows:[
@@ -156,9 +159,10 @@ export const groups = [
     ['RE-03 - Avís per ordre afectada',5,2,2,'Els fluxos estàndard no es donen per suficients per calcular l’impacte per ordre.','O6 B3 B4'],
   ]},
   { id:'implantador', name:'Implantador', weight:4, sheet:'Consultor', rows:[
-    ['Suport regional i SLA',5,null,null,'Demanar personal de suport, cobertura i escalat. Objectiu: primera resposta crítica en quatre hores laborables.',''],
-    ['Experiència i equip',5,null,null,'Demanar dos projectes industrials comparables i els perfils assignats.',''],
-    ['Formació i transferència',4,null,null,'Demanar pla per als quatre perfils, manuals i una prova de recuperació amb l’equip.',''],
+    ["Estabilitat i plantilla", 4, 4, 4, "Simulació: Llevant ERP, 8 anys i 12 professionals; Plana Integració, 10 anys i 18 professionals.", ""],
+    ["Experiència en el producte", 5, 4, 4, "Simulació: Llevant ERP assigna dos consultors certificats i un desenvolupador; Plana Integració assigna tres consultors certificats i un desenvolupador AL.", ""],
+    ["Experiència sectorial", 5, 4, 4, "Simulació: dos projectes industrials comparables per oferta, de 2024 i 2025, amb compres, lots i qualitat.", ""],
+    ["Proximitat i SLA", 4, 4, 4, "Simulació: suport remot de dilluns a divendres de 9 a 18 h, primera resposta crítica en quatre hores laborables i visita inicial a Onda.", ""],
   ]},
 ]
 
@@ -193,10 +197,10 @@ export const result = { odoo: weighted(resultRows, 2), bc: weighted(resultRows, 
 export const parameters = [
   ['Mestres', 'Inventari i Compres', 'Crear articles amb referència interna, unitat en kg, seguiment per lots, proveïdor i termini.', 'Importar una mostra i quadrar les quantitats per article, ubicació i lot amb els fulls d’origen.'],
   ['Reposició', 'Inventari - Reposició', 'Ruta Comprar amb activació manual. Per a l’article de prova, mínim de 500 kg, màxim de 1.200 kg i múltiple de 100 kg.', 'Comprovar la proposta de compra amb l’estoc previst. Ajustar els llindars al consum i als terminis reals abans de l’arrancada.'],
-  ['Compres', 'Compres i Studio', 'Activar les ofertes alternatives i registrar la fitxa aplicable i el motiu de selecció. Assignar un aprovador i un suplent. Provar una segona aprovació a partir de 2.000 €.', 'Intentar confirmar una sol·licitud pendent i comprovar que queda bloquejada. Direcció ha de validar el llindar.'],
+  ['Compres', 'Compres, Studio i mòdul de controls', 'Activar les ofertes alternatives i registrar la fitxa aplicable i el motiu de selecció. Assignar un aprovador i un suplent. Provar una segona aprovació a partir de 2.000 €.', 'Intentar confirmar una sol·licitud pendent i comprovar que queda bloquejada. Direcció ha de validar el llindar.'],
   ['Recepció', 'Inventari - Magatzems', 'Entrada → Qualitat → Estoc. Quarantena separada. Lliurament posterior per al saldo.', 'Permetre reservar des d’Estoc. Provar que la ruta i els permisos impedixen alliberar lots pendents.'],
   ['Qualitat', 'Qualitat - Punts de control', 'Aplicar un control als lots de mostra en l’operació d’inspecció. Registrar les mesures i l’evidència amb els límits que determine Qualitat.', 'Comprovar que el lot queda bloquejat fins a la decisió de Qualitat. Provar que l’adaptació conserva la versió i els límits aplicats.'],
-  ['Rols i avisos', 'Configuració i Studio', 'Producció planifica, compres tramita, magatzem rep i qualitat accepta o rebutja.', 'Activar avisos en alliberament. Provar l’avís de risc per ordre amb identificador únic de la incidència.'],
+  ['Rols i avisos', 'Configuració, Studio i mòdul de controls', 'Producció planifica, compres tramita, magatzem rep i qualitat accepta o rebutja.', 'Activar avisos en alliberament. Provar l’avís de risc per ordre amb identificador únic de la incidència.'],
 ]
 
 export const pilot = [
@@ -205,3 +209,4 @@ export const pilot = [
   ['Retard i reemplaçament', 'Simular un retard, comprovar l’avís per ordre i substituir només el saldo de la compra original amb autorització.'],
   ['Acceptació del pilot', 'Producció, compres, magatzem i qualitat validen les proves. Comparar estoc inicial i final per lot i revisar el registre d’aprovacions.'],
 ]
+

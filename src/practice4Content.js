@@ -156,15 +156,15 @@ export const userStories = [
 
 export const erpTasks = [
   { id:'need', label:'Registrar necessitat i versió del pla', owner:'Producció', kind:'Tasca d’usuari', step:'01' },
-  { id:'calculate', label:'Calcular disponibilitat i proposta de reposició', owner:'Magatzem / ERP', kind:'Tasca de servei', step:'02' },
-  { id:'reserve_partial', label:'Reservar la part disponible quan hi ha una falta', owner:'Producció / ERP', kind:'Tasca de servei', step:'02' },
-  { id:'reserve', label:'Reservar material per a la necessitat', owner:'Producció / ERP', kind:'Tasca de servei', step:'02' },
+  { id:'calculate', label:'Calcular disponibilitat i proposta de reposició', owner:'Magatzem', kind:'Tasca de servei', step:'02' },
+  { id:'reserve_partial', label:'Reservar la part disponible quan hi ha una falta', owner:'Producció', kind:'Tasca de servei', step:'02' },
+  { id:'reserve', label:'Reservar material per a la necessitat', owner:'Producció', kind:'Tasca de servei', step:'02' },
   { id:'request', label:'Revisar i decidir la petició', owner:'Responsable autoritzador de compres', kind:'Tasca d’usuari', step:'03' },
   { id:'request_correction', label:'Corregir la petició retornada', owner:'Producció i magatzem', kind:'Tasca d’usuari', step:'03' },
   { id:'request_rejected', label:'Notificar el rebuig amb el motiu', owner:'Compres', kind:'Tasca d’usuari', step:'03' },
   { id:'supplier', label:'Comparar i seleccionar una oferta adequada', owner:'Compres', kind:'Tasca d’usuari', step:'04' },
-  { id:'order', label:'Emetre la comanda aprovada', owner:'Compres / ERP', kind:'Tasca de servei', step:'04' },
-  { id:'eta', label:'Contrastar dates i avisar les ordres afectades', owner:'Compres i producció / ERP', kind:'Tasca de servei', step:'05' },
+  { id:'order', label:'Emetre la comanda aprovada', owner:'Compres', kind:'Tasca de servei', step:'04' },
+  { id:'eta', label:'Contrastar dates i avisar les ordres afectades', owner:'Compres i producció', kind:'Tasca de servei', step:'05' },
   { id:'delay_response', label:'Decidir la resposta al retard', owner:'Compres i producció', kind:'Tasca d’usuari', step:'05' },
   { id:'cancel_order', label:'Resoldre el saldo de la comanda substituïda', owner:'Compres', kind:'Tasca d’usuari', step:'05' },
   { id:'receive', label:'Registrar el lliurament contra comanda', owner:'Magatzem', kind:'Tasca d’usuari', step:'06' },
@@ -174,7 +174,7 @@ export const erpTasks = [
   { id:'quality_pending', label:'Completar proves amb el lot bloquejat', owner:'Qualitat', kind:'Tasca d’usuari', step:'07' },
   { id:'reject', label:'Bloquejar el lot rebutjat i obrir la reclamació', owner:'Qualitat i compres', kind:'Tasca d’usuari', step:'07' },
   { id:'locate', label:'Confirmar quantitat acceptada i ubicació', owner:'Magatzem', kind:'Tasca d’usuari', step:'08' },
-  { id:'register', label:'Actualitzar existències i avisar producció', owner:'Magatzem / ERP', kind:'Tasca de servei', step:'08' },
+  { id:'register', label:'Actualitzar existències i avisar producció', owner:'Magatzem', kind:'Tasca de servei', step:'08' },
 ]
 
 export const differentialData = [
@@ -182,3 +182,4 @@ export const differentialData = [
   { name:'Criteris i resultats de la mostra del lot', fields:'Criteri, unitat si correspon, límit admés, resultat i evidència', use:'Conserva el detall que fonamenta la decisió. Els valors i límits no estan inventats: els ha de definir qualitat per a cada material.', stories:'HU-07', source:'Inspecció del lot i fitxa vigent' },
   { name:'Dependència entre lot o lliurament i ordre de fabricació', fields:'Lot/comanda, ordre afectada, quantitat, data requerida i causa del risc', use:'Permet concretar l’impacte d’un retard o bloqueig sobre la fabricació. Cal comprovar la relació entre els mòduls de qualitat, compres i planificació.', stories:'HU-05 - HU-07', source:'Planificació i assignació de material' },
 ]
+
