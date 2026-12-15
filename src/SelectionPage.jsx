@@ -3,7 +3,7 @@ import { costTotals, fit, parameters, pilot, result, resultRows, scenario, sourc
 
 const score = value => value === null ? 'Pendent' : new Intl.NumberFormat('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
 const euros = value => new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value)
-const revision = '?v=p5-20261214'
+const revision = '?v=avaluacio-20261215'
 const files = [
   ['RFP d’Odoo', 'Resposta de Llevant ERP per a la simulació', [['RFP-Odoo.docx', 'Word'], ['RFP-Odoo.pdf', 'PDF']]],
   ['RFP de Business Central', 'Resposta de Plana Integració per a la simulació', [['RFP-Business-Central.docx', 'Word'], ['RFP-Business-Central.pdf', 'PDF']]],
@@ -72,7 +72,7 @@ export function SelectionPage({ section }) {
               {links.map(([file, format]) => {
                 const pdf = format === 'PDF'
                 return <a key={file} className="text-link"
-                  href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + (file.startsWith('ROI-') ? '?v=roi-horizon-linked-20261214' : revision)}
+                  href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + revision}
                   download={!pdf} target={pdf ? '_blank' : undefined} rel={pdf ? 'noopener' : undefined}
                   aria-label={`${pdf ? 'Obrir' : 'Descarregar'} ${title} en format ${format}`}>{pdf ? 'Veure PDF' : format}</a>
               })}
