@@ -5,11 +5,12 @@ const score = value => value === null ? 'Pendent' : new Intl.NumberFormat('ca', 
 const euros = value => new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value)
 const revision = '?v=avaluacio-20261215'
 const rfpPdfRevision = '?v=rfp-20261215'
+const matrixRevision = '?v=matrius-20261215'
 const files = [
-  ['RFP d’Odoo', 'Resposta de Llevant ERP per a la simulació', [['RFP-Odoo.docx', 'Word'], ['RFP-Odoo.pdf', 'PDF']]],
-  ['RFP de Business Central', 'Resposta de Plana Integració per a la simulació', [['RFP-Business-Central.docx', 'Word'], ['RFP-Business-Central.pdf', 'PDF']]],
-  ['Matriu d’avaluació ERP', 'Tots els criteris, pesos, justificacions i càlculs de les dues RFP', [['Matriu-avaluacio-ERP.xlsx', 'Excel']]],
-  ['Matriu simplificada', 'Els mateixos criteris i pesos en una vista compacta', [['Matriu-simplificada-ERP.xlsx', 'Excel']]],
+  ['RFP d’Odoo', 'Resposta de Llevant ERP per a la simulació', [['RFP-Odoo.docx', 'Word'], ['RFP-Odoo.pdf', 'PDF', rfpPdfRevision]]],
+  ['RFP de Business Central', 'Resposta de Plana Integració per a la simulació', [['RFP-Business-Central.docx', 'Word'], ['RFP-Business-Central.pdf', 'PDF', rfpPdfRevision]]],
+  ['Matriu d’avaluació ERP', 'Tots els criteris, pesos, justificacions i càlculs de les dues RFP', [['Matriu-avaluacio-ERP.xlsx', 'Excel', matrixRevision]]],
+  ['Matriu simplificada', 'Tres criteris per bloc amb els pesos i les notes de la matriu completa', [['Matriu-simplificada-ERP.xlsx', 'Excel', matrixRevision]]],
   ['ROI d’Odoo', 'Cost extern, dedicació interna i hipòtesis editables dels beneficis', [['ROI-Odoo.xlsx', 'Excel']]],
   ['ROI de Business Central', 'Mateix horitzó i beneficis per comparar les dues alternatives', [['ROI-Business-Central.xlsx', 'Excel']]],
 ]
@@ -70,10 +71,10 @@ export function SelectionPage({ section }) {
         <ul className="download-list" role="list">{files.map(([title,description,links]) =>
           <li key={title}><div><h3>{title}</h3><p>{description}</p></div>
             <div className="selection-downloads">
-              {links.map(([file, format]) => {
+              {links.map(([file, format, version = revision]) => {
                 const pdf = format === 'PDF'
                 return <a key={file} className="text-link"
-                  href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + (pdf ? rfpPdfRevision : revision)}
+                  href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + version}
                   download={!pdf} target={pdf ? '_blank' : undefined} rel={pdf ? 'noopener' : undefined}
                   aria-label={`${pdf ? 'Obrir' : 'Descarregar'} ${title} en format ${format}`}>{pdf ? 'Veure PDF' : format}</a>
               })}
