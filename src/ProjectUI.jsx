@@ -143,7 +143,6 @@ export function ProjectOverview() {
           <p>{description}</p>
           <ul role="list">
             {sections.map(([id, name]) => <li key={id}><a href={sectionHref(page, id)}>{name}<span aria-hidden="true">→</span></a></li>)}
-            {page === 'seleccio' && <li><a href={sectionHref(page, 'avaluacio-fitxers')}>Matrius i RFP<span aria-hidden="true">→</span></a></li>}
           </ul>
         </section>)}
       </nav>

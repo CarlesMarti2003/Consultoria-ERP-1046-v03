@@ -12,7 +12,7 @@ const pans = [
   { label: 'Moure a la dreta', symbol: '→', x: 1, y: 0 },
 ]
 
-function ProcessDiagram({ title, image, model, caption, textHref, textLabel, figureNumber }) {
+function ProcessDiagram({ title, image, textHref, textLabel, figureNumber }) {
   const imageUrl = modelUrl(image.file)
   const id = useId()
   const dialog = useRef(null)
@@ -22,6 +22,7 @@ function ProcessDiagram({ title, image, model, caption, textHref, textLabel, fig
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [previewReady, setPreviewReady] = useState(false)
   const [zoom, setZoom] = useState(1)
 
   function changeZoom(factor) {
@@ -44,16 +45,14 @@ function ProcessDiagram({ title, image, model, caption, textHref, textLabel, fig
 
   const ready = loaded && !failed
   return <div className="model-access">
-    <h2>{title}</h2>
+    <h2>Figura {figureNumber}. {title}</h2>
     <div className="model-links">
       <button type="button" className="action-link" ref={opener} onClick={openDiagram} aria-haspopup="dialog">Obrir el diagrama</button>
-      <a className="text-link" href={imageUrl} download>Descarregar {image.file.endsWith('.svg') ? 'SVG' : 'PNG'}</a>
-      <a className="text-link" href={modelUrl(model)} download>Descarregar BPMN editable</a>
+      <button type="button" className="diagram-control" onClick={() => window.print()} disabled={!previewReady}>Imprimir el diagrama</button>
       <a className="text-link" href={textHref}>{textLabel}</a>
     </div>
     <figure className="model-preview">
-      <img src={imageUrl} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-      <figcaption>Figura {figureNumber}. {title}. {caption}</figcaption>
+      <img src={imageUrl} alt={image.alt} width={image.width} height={image.height} onLoad={() => setPreviewReady(true)} />
     </figure>
     <dialog ref={dialog} className="diagram-dialog" aria-labelledby={id} onClose={() => {
       setOpen(false)
@@ -75,7 +74,7 @@ function ProcessDiagram({ title, image, model, caption, textHref, textLabel, fig
               onClick={() => viewport.current.scrollBy(x * 160, y * 160)} aria-label={label}>{symbol}</button>)}
           </div>
         </div>
-        {failed && <p role="alert">El diagrama no s’ha pogut carregar. Tanca el visor per descarregar el fitxer o consultar el recorregut en text.</p>}
+        {failed && <p role="alert">El diagrama no s’ha pogut carregar. Pots tancar el visor i consultar el recorregut en text.</p>}
         {!loaded && !failed && <p role="status">Carregant el diagrama…</p>}
         <div ref={viewport} className="diagram-viewport" role="region" aria-label="Àrea de desplaçament del diagrama" tabIndex={0}>
           <img src={imageUrl} alt={image.alt} width={image.width} height={image.height}
@@ -149,10 +148,10 @@ export function ProcessPage({ section }) {
         </table>
       </div>
     </section>}
-    {section === 'model-actual' && <section id="model-actual" className="section-space wrap">
-      <ProcessDiagram figureNumber={1} title="Model AS-IS" caption="Diagrama del recorregut actual, amb els departaments i els intercanvis amb proveïdors."
+    {section === 'model-actual' && <section id="model-actual" className="section-space wrap print-content">
+      <ProcessDiagram figureNumber={1} title="Model AS-IS"
         image={{ file: 'as-is-diagrama.png', width: 7998, height: 3870, alt: 'Procés d’aprovisionament actual amb els carrils de producció, compres, magatzem i qualitat.' }}
-        model="as-is.bpmn" textHref={sectionHref('proces', 'activitats')} textLabel="Llegir les activitats i decisions" />
+        textHref={sectionHref('proces', 'activitats')} textLabel="Llegir les activitats i decisions" />
     </section>}
   </>
 }
@@ -180,10 +179,10 @@ export function ImprovementPage({ section }) {
       <ol className="improved-flow">{improvedFlow.map(([title, description], index) => <li key={title} id={'recorregut-' + (index + 1)}><h3>{title}</h3><p>{description}</p></li>)}</ol>
       <a className="text-link next-link" href={sectionHref('requisits', 'tasques-erp')}>Veure quines tasques necessiten l’ERP</a>
     </section>}
-    {section === 'model-proposat' && <section id="model-proposat" className="section-space wrap">
-      <ProcessDiagram figureNumber={2} title="Model TO-BE" caption="Model BPMN 2.0 de la proposta, pendent d’implantació. Els carrils indiquen el departament responsable. La icona de persona identifica les tasques d’usuari amb suport ERP i els engranatges, les tasques automàtiques."
+    {section === 'model-proposat' && <section id="model-proposat" className="section-space wrap print-content">
+      <ProcessDiagram figureNumber={2} title="Model TO-BE"
         image={{ file: 'to-be-diagrama.svg', width: 6870, height: 2270, alt: 'Model TO-BE d’aprovisionament amb els quatre carrils de producció, compres, magatzem i qualitat, i el participant extern proveïdors.' }}
-        model="to-be.bpmn" textHref={sectionHref('millora', 'recorregut')} textLabel="Llegir el recorregut proposat" />
+        textHref={sectionHref('millora', 'recorregut')} textLabel="Llegir el recorregut proposat" />
     </section>}
   </>
 }
@@ -202,7 +201,6 @@ function StoryReferences({ ids }) {
 export function RequirementsPage({ section }) {
   return <>
     <ProjectSectionIntro page="requisits" section={section}>Històries d’usuari, dades diferencials i cobertura de les tasques del procés proposat.</ProjectSectionIntro>
-    <div className="wrap requirements-download"><a className="text-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Requisits-ERP-Ceramica-Riu-Sec.pdf?v=final-20261214'} download>Descarregar els requisits funcionals i de dades (PDF)</a></div>
     {section === 'histories' && <section id="histories" className="section-space wrap">
       <p className="requirements-note">Les històries HU-05 i HU-07 descriuen particularitats que cal verificar en els productes avaluats.</p>
       <div className="requirement-groups">{requirementGroups.map((group) => <section id={group.id} key={group.id} className="requirement-group">
@@ -227,6 +225,7 @@ export function RequirementsPage({ section }) {
           <tbody>{differentialData.map((item) => <tr key={item.name}><th scope="row">{item.name}<small>{item.fields}</small></th><td><strong>{item.source}.</strong> {item.use}</td><td><StoryReferences ids={item.stories.match(/HU-\d+/g)} /></td></tr>)}</tbody>
         </table>
       </div>
+      <a className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Requisits-ERP-Ceramica-Riu-Sec.pdf?v=final-20261214'} target="_blank" rel="noopener">Consultar els requisits complets (PDF)</a>
     </section>}
     {section === 'tasques-erp' && <section id="tasques-erp" className="section-space wrap">
       <p className="requirements-note">Les tasques d’usuari requereixen una entrada o decisió humana. Les tasques de servei automatitzen càlculs, emissions i registres.</p>

@@ -1,5 +1,4 @@
 import { ProjectSectionIntro } from './ProjectUI.jsx'
-import { sectionHref } from './navigation.js'
 import { costTotals, fit, parameters, pilot, result, resultRows, scenario, sources, vendors } from './selectionContent.js'
 
 const score = value => value === null ? 'Pendent' : new Intl.NumberFormat('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
@@ -21,11 +20,9 @@ export function SelectionPage({ section }) {
     <ProjectSectionIntro page="seleccio" section={section}>
       Recomanem un pilot amb Odoo per gestionar les compres, l’estoc i la qualitat en el mateix sistema.
     </ProjectSectionIntro>
-    {section === 'comparativa' && <section id="comparativa" className="section-space wrap">
-      <div className="section-heading-row">
-        <p>Comparació de les ofertes simulades per a l’aprovisionament de matèries primeres, amb {scenario.users} usuaris i un horitzó de {scenario.years} anys.</p>
-        <a className="text-link selection-shortcut" href={sectionHref('seleccio', 'avaluacio-fitxers')}>Descarregar les matrius i les RFP</a>
-      </div>
+    {section === 'comparativa' && <section id="comparativa" className="section-space wrap print-content">
+      <h2 className="print-heading">Ceràmica Riu Sec — Avaluació de l’ERP</h2>
+      <p>Comparació de les ofertes simulades per a l’aprovisionament de matèries primeres, amb {scenario.users} usuaris i un horitzó de {scenario.years} anys.</p>
       <dl className="selection-result">
         <div><dt>Odoo</dt><dd>{score(result.odoo)} <span>/ 5</span></dd><dd>{euros(odooCost)} a tres anys</dd></div>
         <div><dt>Business Central</dt><dd>{score(result.bc)} <span>/ 5</span></dd><dd>{euros(bcCost)} a tres anys</dd></div>
@@ -65,11 +62,20 @@ export function SelectionPage({ section }) {
         <p>Per comparar les dues opcions, hem estimat els mateixos beneficis de 22.200 € a l’any durant els primers 36 mesos de funcionament. Part del benefici és temps de faena recuperat. En els Excel es pot veure d’on ix cada import i canviar les hipòtesis.</p>
       </div>
       <div id="avaluacio-fitxers" className="selection-evaluation">
-        <h2>Documents de l’avaluació</h2>
+        <div className="print-toolbar">
+          <h2>Documents de l’avaluació</h2>
+          <button type="button" className="diagram-control print-action" onClick={() => window.print()}>Imprimir la comparativa</button>
+        </div>
         <ul className="download-list" role="list">{files.map(([title,description,links]) =>
           <li key={title}><div><h3>{title}</h3><p>{description}</p></div>
             <div className="selection-downloads">
-              {links.map(([file,format]) => <a key={file} className="text-link" href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + (file.startsWith('ROI-') ? '?v=roi-horizon-linked-20261214' : revision)} download aria-label={`Descarregar ${title} en format ${format}`}>{format}</a>)}
+              {links.map(([file, format]) => {
+                const pdf = format === 'PDF'
+                return <a key={file} className="text-link"
+                  href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + (file.startsWith('ROI-') ? '?v=roi-horizon-linked-20261214' : revision)}
+                  download={!pdf} target={pdf ? '_blank' : undefined} rel={pdf ? 'noopener' : undefined}
+                  aria-label={`${pdf ? 'Obrir' : 'Descarregar'} ${title} en format ${format}`}>{pdf ? 'Veure PDF' : format}</a>
+              })}
             </div>
           </li>
         )}</ul>
@@ -79,9 +85,6 @@ export function SelectionPage({ section }) {
       <div className="section-heading-row">
         <p>Odoo necessita desenvolupament a mida per cobrir set històries d’usuari (HU-01, HU-03, HU-05, HU-07, HU-08, HU-10 i HU-11). Això inclou, per exemple, avisar cada ordre afectada per un retard i evitar que s’emeta una compra duplicada en canviar de proveïdor. Estimem 116 hores a 50 €/h, un total de 5.800 € amb les proves i la integració del mòdul.</p>
       </div>
-      <a id="informe-gap" className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Informe-GAP-Ceramica-Riu-Sec.pdf' + revision} download>
-        Descarregar l’informe GAP de Ceràmica Riu Sec (PDF)
-      </a>
       <ul className="gap-list" role="list">{fit.map(({ id, label, data, odoo, adaptation, resolution, test }) =>
         <li key={id} id={id.toLowerCase()}>
           <div className="gap-heading">

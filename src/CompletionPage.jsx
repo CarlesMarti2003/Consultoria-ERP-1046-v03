@@ -5,7 +5,6 @@ import { lessons, limitations, methodology, monitoring, nextSteps, objectives, p
 
 const number = n => new Intl.NumberFormat('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)
 const euros = n => new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
-const download = file => import.meta.env.BASE_URL + 'seleccio-erp/' + file + '?v=final-20261214'
 
 export function CompletionPage({ section }) {
   const odooCost = costTotals(vendors.odoo.costs).tco
@@ -19,7 +18,6 @@ export function CompletionPage({ section }) {
         <h2>Què hem resolt per a Ceràmica Riu Sec</h2>
         <p>Hem definit com compartir les necessitats de producció i com evitar que un lot pendent de qualitat es compte com a estoc disponible. A partir del procés millorat hem definit onze requisits per comparar els dos ERP.</p>
         <p>Proposem començar amb un pilot d’Odoo, que obté {number(result.odoo)}/5 i té un cost extern estimat de {euros(odooCost)} a tres anys. Business Central obté {number(result.bc)}/5 i costa {euros(bcCost)}, {euros(bcCost - scenario.cap)} per damunt del pressupost. En el pilot caldrà comprovar si el material arriba a temps, si l’estoc és fiable i si baixen les compres urgents.</p>
-        <a className="text-link" href={download('Resultats-i-conclusions-Ceramica-Riu-Sec.pdf')} download>Descarregar resultats i conclusions (PDF)</a>
       </div>
       <div>
         <h2>Objectius del projecte</h2>
@@ -51,14 +49,6 @@ export function CompletionPage({ section }) {
       <div><h2>Com hem utilitzat les fonts</h2><p>{provenance}</p></div>
       <div><h2>Metodologia i material docent</h2><ul className="pilot-list" role="list">{methodology.map(([title,url,use]) => <li key={title}><h3>{url ? <a href={url}>{title}</a> : title}</h3><p>{use}</p></li>)}</ul></div>
       {['O','B'].map(prefix => <div key={prefix}><h2>{prefix === 'O' ? 'Documentació oficial d’Odoo' : 'Documentació oficial de Microsoft'}</h2><ul className="pilot-list" role="list">{Object.entries(sources).filter(([id]) => id.startsWith(prefix)).map(([id,[title,url]]) => <li key={id}><a href={url}>{id}. {title}</a></li>)}</ul></div>)}
-      <div><h2>Documents de Nexe</h2>
-        <ul className="pilot-list" role="list">
-          <li><a href={sectionHref('seleccio', 'avaluacio-fitxers')}>Ofertes, matrius i càlculs del ROI</a></li>
-          <li><a href={download('Informe-GAP-Ceramica-Riu-Sec.pdf')} download>Informe GAP (PDF)</a></li>
-          <li><a href={download('Requisits-ERP-Ceramica-Riu-Sec.pdf')} download>Requisits funcionals i de dades (PDF)</a></li>
-          <li><a href={download('Resultats-i-conclusions-Ceramica-Riu-Sec.pdf')} download>Resultats i conclusions (PDF)</a></li>
-        </ul>
-      </div>
     </section>}
   </>
 }
