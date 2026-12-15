@@ -104,8 +104,9 @@ export function ProcessPage({ section }) {
     {section === 'abast' && <section id="abast" className="section-space wrap">
       <dl className="process-scope-grid">
         <div id="inici-proces"><dt>Inici</dt><dd>Producció detecta una necessitat d’argila o esmalt en el pla de fabricació.</dd></div>
-        <div id="final-proces"><dt>Final</dt><dd>El material està disponible. Les diferències de recepció i els lots rebutjats o pendents de qualitat es deriven al tractament corresponent.</dd></div>
+        <div id="final-proces"><dt>Final</dt><dd>Si ja hi ha prou estoc, la necessitat queda coberta. Si cal comprar, el recorregut acaba quan Magatzem registra el material acceptat. Les diferències de recepció i els lots rebutjats o pendents de qualitat es deriven al tractament corresponent.</dd></div>
         <div id="proveidors-proces"><dt>Proveïdors</dt><dd>Reben les comandes, confirmen la data i acompanyen el lliurament amb l’albarà i l’avís corresponent.</dd></div>
+        <div><dt>Prioritats de direcció</dt><dd>Evitar aturades i compres urgents, conéixer l’estoc disponible i controlar els terminis sense acumular material.</dd></div>
       </dl>
     </section>}
     {section === 'activitats' && <section id="activitats" className="section-space wrap">
@@ -119,6 +120,7 @@ export function ProcessPage({ section }) {
               <dl className="process-fields">
                 <div><dt>Entrada</dt><dd>{step.input}</dd></div>
                 <div><dt>Eixida</dt><dd>{step.output}</dd></div>
+                <div><dt>Mitjans i controls</dt><dd>{step.tools}</dd></div>
               </dl>
               <p className="process-decision"><strong>Punt de decisió.</strong> {currentDecisions[item.id]}</p>
             </div>

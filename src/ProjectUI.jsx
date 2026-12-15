@@ -1,4 +1,5 @@
 import { projectNavigation, pageHref, sectionHref } from './navigation.js'
+import { departments } from './content.js'
 
 const casePhoto = { file: 'ceramica-illustrativa.png', width: 1672, height: 941 }
 const sectionPhotos = {
@@ -126,13 +127,17 @@ export function ProjectOverview() {
         <article id="abast"><h2>L’abast</h2><p>De la necessitat de producció al registre del material acceptat. La fabricació i el pagament queden fora.</p></article>
       </section>
     </Opening>
-    <section className="section-space wrap completion-content" aria-labelledby="metode-projecte">
-      <div><h2 id="metode-projecte">Com hem treballat</h2><p>Hem seguit una aproximació BPR: descriure el procés actual i modelar l’AS-IS, diagnosticar els problemes, proposar el TO-BE i traduir-lo en requisits. Després hem comparat dues ofertes ERP simulades amb els mateixos criteris, analitzat el GAP i preparat la configuració i les proves del pilot.</p></div>
-      <div><h2>Solució i resultats esperats</h2><p>Proposem un pilot amb Odoo per compartir necessitats, existències, compres i qualitat. Esperem reduir urgències, evitar còpies de dades i impedir l’ús de lots pendents o rebutjats. Són resultats previstos: encara no s’ha implantat el sistema ni s’han mesurat millores operatives.</p><a className="text-link" href={sectionHref('resultats', 'conclusions')}>Llegir les conclusions i les limitacions</a></div>
-    </section>
     <section id="apartats" className="section-space wrap">
       <h2 id="project-index-title">Explora el projecte</h2>
       <nav className="project-index" aria-labelledby="project-index-title">
+        <section>
+          <h3>El client</h3>
+          <p>Qui és Ceràmica Riu Sec, com s’organitza i com hem treballat.</p>
+          <ul role="list">
+            <li><a href={sectionHref('projecte', 'client')}>El client i el punt de partida<span aria-hidden="true">↓</span></a></li>
+            <li><a href={sectionHref('projecte', 'metode-projecte')}>Solució i resultats esperats<span aria-hidden="true">↓</span></a></li>
+          </ul>
+        </section>
         {projectNavigation.slice(1).map(({ page, label, description, sections }) => <section key={page}>
           <h3>{label}</h3>
           <p>{description}</p>
@@ -142,6 +147,30 @@ export function ProjectOverview() {
           </ul>
         </section>)}
       </nav>
+    </section>
+    <section id="client" className="section-space wrap completion-content" aria-labelledby="client-title">
+      <div>
+        <h2 id="client-title">El client i el punt de partida</h2>
+        <p>Ceràmica Riu Sec va començar a Onda amb un equip menut. Amb el creixement de les comandes de distribuïdors i empreses de construcció, va ampliar la producció i el magatzem. Hui té una planta i un magatzem propi. La seua missió és fabricar taulells de qualitat i complir els terminis de lliurament. Vol créixer mantenint el control de l’estoc i planificant la fabricació segons la demanda.</p>
+        <p>La comptabilitat es porta amb un programa separat. Producció, compres, magatzem i qualitat treballen amb fulls de càlcul, correus i telefonades. Encara no disposen d’un ERP que integre estes àrees.</p>
+      </div>
+      <div>
+        <h2>Organització de Ceràmica Riu Sec</h2>
+        <p>La plantilla és de 64 persones. Producció, compres, magatzem i qualitat intervenen directament en l’aprovisionament.</p>
+        <div className="org-chart">
+          <div className="org-management">
+            <h3>{departments[0].name} <span>{departments[0].people} persones</span></h3>
+            <p>{departments[0].task}</p>
+          </div>
+          <ul className="org-areas" role="list" aria-label="Departaments coordinats per Direcció">{departments.slice(1).map(({ name, people, task }) => <li key={name}>
+            <h3>{name}</h3><p>{task}</p><span>{people} persones</span>
+          </li>)}</ul>
+        </div>
+      </div>
+    </section>
+    <section id="metode-projecte" className="section-space wrap completion-content" aria-labelledby="solucio-title">
+      <div><h2 id="solucio-title">Solució i resultats esperats</h2><p>Proposem un pilot amb Odoo per compartir necessitats, existències, compres i qualitat. Esperem reduir les compres urgents, els registres duplicats i els errors de disponibilitat. El pilot haurà de comprovar estes millores.</p><a className="text-link" href={sectionHref('resultats', 'conclusions')}>Llegir les conclusions i les limitacions</a></div>
+      <div><h2>Com hem treballat</h2><p>Hem modelat el procés actual en BPMN, diagnosticat els problemes i definit les millores i els requisits. Hem comparat dues ofertes ERP simulades amb els mateixos criteris, analitzat les diferències entre els requisits i el que cobrix cada producte i preparat la configuració i les proves del pilot.</p></div>
     </section>
   </>
 }

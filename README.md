@@ -1,8 +1,6 @@
-# Nexe Consultoria ERP · V01
+# Nexe Consultoria ERP · V03
 
-Web de Nexe Consultoria ERP sobre el procés d'aprovisionament de matèries primeres de Ceràmica Riu Sec. Aquesta branca de treball correspon a la versió 1. La versió 0 es conserva al repositori `Consultoria-ERP-1046`.
-
-La web conté la presentació de l'empresa i la consultora, el procés, l'anàlisi AS-IS, la proposta TO-BE en BPMN 2.0, els requisits ERP i el contacte. «Qui som» mostra la formació i les funcions assignades a l'equip. Els models `.bpmn` es poden descarregar des de les pàgines corresponents.
+Web de Nexe Consultoria ERP sobre el procés d’aprovisionament de matèries primeres de Ceràmica Riu Sec. La V03 integra el diagnòstic, la proposta de millora, la selecció ERP i les conclusions del treball.
 
 ## Organització de la web
 
@@ -14,8 +12,8 @@ El cas de Ceràmica Riu Sec està a `#/casos/ceramica-riu-sec`:
 2. **Procés actual** inclou les huit activitats amb entrades, eixides i decisions, l’anàlisi, la taula de millores i el model AS-IS.
 3. **Proposta de millora** justifica les quatre categories BPR i mostra el recorregut proposat i el TO-BE.
 4. **Requisits ERP** recull les històries d’usuari, les dades diferencials i la cobertura de les tasques del TO-BE.
-
-L’apartat **Documents i fonts** conserva els models BPMN i la presentació de dues diapositives. La seua visibilitat es controla des de `src/publication.js`.
+5. **Selecció ERP** compara les dues ofertes, publica les RFP i les matrius, i explica el GAP i la configuració del pilot.
+6. **Resultats i fonts** valora els objectius assolits, les limitacions i les lliçons apreses, i identifica les fonts.
 
 `src/navigation.js` centralitza les rutes. Els enllaços antics continuen portant a l’apartat relacionat. Els índexs interns usen `?seccio=...` dins de la ruta amb hash i admeten accés directe i navegació enrere.
 
@@ -40,7 +38,7 @@ npm run preview
 - `src/App.jsx`: rutes i pàgines generals.
 - `src/Practice4.jsx` i `src/practice4Content.js`: anàlisi, millora i requisits.
 - `src/styles.css` i `src/practice4.css`: presentació visual.
-- `public/models/`: models BPMN 2.0. Es poden regenerar amb `node scripts/generate-bpmn.mjs`.
+- `public/models/`: fitxers BPMN editables i exportacions dels diagrames. Els quatre carrils del TO-BE representen departaments. El tipus de tasca identifica el suport de l’ERP. Si editeu el BPMN, exporteu les imatges des del mateix model.
 - `public/presentacio/`: diapositives de la sessió.
 
 ## Publicació
@@ -50,7 +48,7 @@ El projecte compila amb la base `/Consultoria-ERP-1046-v03/`. `npm run export` c
 ```bash
 npm run export
 git add -A
-git commit -m "Actualitza la versió 1"
+git commit -m "Actualitza la web de Nexe"
 git push origin main
 ```
 

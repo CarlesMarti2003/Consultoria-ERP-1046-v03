@@ -204,10 +204,10 @@ function Contact() {
   }
 
   return <>
-    <PageIntro page="contacte" title="Contacte" image="contacte-nexe">Relació amb clients i coordinació amb l’equip de Nexe.</PageIntro>
+    <PageIntro page="contacte" title="Contacte" image="contacte-nexe">Consultes sobre projectes ERP.</PageIntro>
     <form id="formulari-contacte" className="wrap section-space contact-form" onSubmit={testForm} onChange={() => setValid(false)} noValidate aria-labelledby="contact-form-title" aria-describedby="contact-help">
       <h2 id="contact-form-title">Formulari de prova</h2>
-      <p id="contact-help">Utilitza dades fictícies. La prova comprova el format dels camps sense enviar ni guardar informació. Tots els camps són obligatoris, tret del d’empresa.</p>
+      <p id="contact-help">Pots provar el formulari amb dades de mostra. El camp d’empresa és opcional.</p>
       <div className="contact-form-fields">
         {contactFields.map((field) => {
           const id = 'contact-' + field.name
@@ -220,7 +220,7 @@ function Contact() {
         })}
       </div>
       <button className="action-link" type="submit">Provar el formulari</button>
-      <p className="contact-result" role="status">{valid && 'Prova completada. Els camps s’han validat. El missatge és una simulació.'}</p>
+      <p className="contact-result" role="status">{valid && 'Els camps són correctes. El formulari de prova no envia el missatge.'}</p>
     </form>
   </>
 }

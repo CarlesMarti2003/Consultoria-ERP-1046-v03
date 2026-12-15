@@ -6,13 +6,12 @@ const score = value => value === null ? 'Pendent' : new Intl.NumberFormat('ca', 
 const euros = value => new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value)
 const revision = '?v=p5-20261214'
 const files = [
-  ['RFP d’Odoo', 'Oferta de Llevant ERP, implantadora fictícia, amb criteris i pressupost comuns', [['RFP-Odoo.docx', 'Word'], ['RFP-Odoo.pdf', 'PDF']]],
-  ['RFP de Business Central', 'Oferta de Plana Integració, implantadora fictícia; exclosa pel límit de pressupost', [['RFP-Business-Central.docx', 'Word'], ['RFP-Business-Central.pdf', 'PDF']]],
+  ['RFP d’Odoo', 'Resposta de Llevant ERP per a la simulació', [['RFP-Odoo.docx', 'Word'], ['RFP-Odoo.pdf', 'PDF']]],
+  ['RFP de Business Central', 'Resposta de Plana Integració per a la simulació', [['RFP-Business-Central.docx', 'Word'], ['RFP-Business-Central.pdf', 'PDF']]],
   ['Matriu d’avaluació ERP', 'Tots els criteris, pesos, justificacions i càlculs de les dues RFP', [['Matriu-avaluacio-ERP.xlsx', 'Excel']]],
   ['Matriu simplificada', 'Els mateixos criteris i pesos en una vista compacta', [['Matriu-simplificada-ERP.xlsx', 'Excel']]],
   ['ROI d’Odoo', 'Cost extern, dedicació interna i hipòtesis editables dels beneficis', [['ROI-Odoo.xlsx', 'Excel']]],
   ['ROI de Business Central', 'Mateix horitzó i beneficis per comparar les dues alternatives', [['ROI-Business-Central.xlsx', 'Excel']]],
-  ['Resum dels canvis de la pràctica 5', 'Criteris unificats, simulació completada i resultats recalculats', [['Resum-dels-canvis-P5.pdf', 'PDF']]],
 ]
 
 export function SelectionPage({ section }) {
@@ -34,14 +33,14 @@ export function SelectionPage({ section }) {
       <div id="tria-odoo" className="selection-evaluation selection-rationale">
         <h2>Per què triem Odoo</h2>
         <p>Per al pilot triem Odoo 19 Enterprise Custom en Odoo.sh. El cost a tres anys és {euros(bcCost - odooCost)} inferior i queda dins del límit simulat de {euros(scenario.cap)} sense IVA. Business Central supera el límit en {euros(bcCost - scenario.cap)}.</p>
-        <p>Compres pot contrastar les línies de diverses ofertes en una sola vista. La recepció en tres passos permet separar l’entrada, la inspecció i l’estoc disponible. Són dos punts que responen al procés proposat per a Ceràmica Riu Sec.</p>
+        <p>En Odoo, Compres pot contrastar les línies de diverses ofertes amb la configuració d’ofertes alternatives. La proposta de Business Central preveu una extensió per a eixa comparació. Els dos sistemes admeten recepcions parcials. En el pilot d’Odoo configurarem tres passos, d’entrada a inspecció i després a estoc disponible. Les dues ofertes requerixen adaptacions per conservar els criteris de qualitat aplicats a cada lot i avisar de les ordres afectades.</p>
       </div>
-      <p className="selection-note">La nota avalua les ofertes documentals simulades amb els set blocs complets i un pes total de 27. Llevant ERP i Plana Integració són empreses fictícies: l’equip, les referències, les tarifes i el SLA són hipòtesis acadèmiques. Les proves de migració, integració, rendiment i accessibilitat continuen pendents. La nota de Business Central és informativa perquè l’oferta supera el pressupost excloent.</p>
+      <p className="selection-note">Hem valorat les dues ofertes simulades amb els mateixos set blocs de criteris. Els pesos sumen 27. Mantenim la puntuació de Business Central per poder comparar els dos productes, encara que supere el pressupost. En el pilot caldrà provar la migració, la connexió amb comptabilitat, el rendiment i l’accessibilitat.</p>
       <div id="valoracio" className="selection-evaluation">
         <h2>Valoració per criteri</h2>
         <div className="table-scroll" tabIndex="0" role="region" aria-label="Puntuacions dels ERP per criteri">
           <table className="selection-table">
-            <caption>Taula 4. Valoració ponderada per bloc; escala de 0 a 5</caption>
+            <caption>Taula 4. Valoració ponderada per bloc (de 0 a 5)</caption>
             <thead><tr><th scope="col">Criteri</th><th scope="col">Pes</th><th scope="col">Odoo</th><th scope="col">Business Central</th></tr></thead>
             <tbody>{resultRows.map(([label,weight,a,b]) => <tr key={label}><th scope="row">{label}</th><td>{weight}</td><td>{score(a)}</td><td>{score(b)}</td></tr>)}</tbody>
           </table>
@@ -63,7 +62,7 @@ export function SelectionPage({ section }) {
             </tbody>
           </table>
         </div>
-        <p>Els beneficis es calculen amb les mateixes hipòtesis per als dos productes: 22.200 € anuals durant 36 mesos operatius després de l’arrancada. Són estalvis econòmics potencials, inclòs temps del personal. No són estalvis de caixa garantits ni un retorn anualitzat. Els fulls ROI desglossen les hipòtesis i permeten modificar-les.</p>
+        <p>Per comparar les dues opcions, hem estimat els mateixos beneficis de 22.200 € a l’any durant els primers 36 mesos de funcionament. Part del benefici és temps de faena recuperat. En els Excel es pot veure d’on ix cada import i canviar les hipòtesis.</p>
       </div>
       <div id="avaluacio-fitxers" className="selection-evaluation">
         <h2>Documents de l’avaluació</h2>
@@ -78,7 +77,7 @@ export function SelectionPage({ section }) {
     </section>}
     {section === 'gap' && <section id="gap" className="section-space wrap">
       <div className="section-heading-row">
-        <p>El pressupost inclou desenvolupament per a set històries: HU-01, HU-03, HU-05, HU-07, HU-08, HU-10 i HU-11. Els controls d’aprovació, els avisos sense duplicats i la substitució de compres requerixen garanties a mida. En Odoo s’estimen 116 hores a 50 €/h: 5.800 €, incloses les proves i la integració del mòdul. Les revisions manuals provisionals del pilot no substituïxen estos controls en l’acceptació final.</p>
+        <p>Odoo necessita desenvolupament a mida per cobrir set històries d’usuari (HU-01, HU-03, HU-05, HU-07, HU-08, HU-10 i HU-11). Això inclou, per exemple, avisar cada ordre afectada per un retard i evitar que s’emeta una compra duplicada en canviar de proveïdor. Estimem 116 hores a 50 €/h, un total de 5.800 € amb les proves i la integració del mòdul.</p>
       </div>
       <a id="informe-gap" className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Informe-GAP-Ceramica-Riu-Sec.pdf' + revision} download>
         Descarregar l’informe GAP de Ceràmica Riu Sec (PDF)

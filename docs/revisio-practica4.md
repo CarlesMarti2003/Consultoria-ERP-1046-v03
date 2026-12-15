@@ -80,7 +80,7 @@ S’han eliminat la història descriptiva prescindible de l’empresa, accessos 
 Els dos models utilitzen una col·laboració amb el pool de Ceràmica Riu Sec i un pool extern de Proveïdors sense detallar-ne el procés intern. Les comandes, les confirmacions de data i els albarans o avisos de lliurament es representen amb fluxos de missatge entre pools. Les seqüències de les activitats es mantenen dins de Ceràmica Riu Sec.
 
 - AS-IS: carrils de Producció, Compres, Magatzem i Qualitat.
-- TO-BE: els mateixos departaments i un carril de Suport ERP per a les automatitzacions. Els responsables funcionals continuen identificats en la documentació de cada tasca.
+- TO-BE revisat: els mateixos quatre carrils de departaments. La icona de persona identifica les tasques d’usuari amb suport ERP i els engranatges identifiquen les tasques de servei. Cada automatització queda al carril del departament responsable.
 - Cada node pertany a un sol carril. Les activitats amb participació de diverses àrees s’ubiquen al carril que coordina l’acció.
 
 La reorganització gràfica conserva les activitats i les decisions del procés anterior. Els fluxos de retorn utilitzen corredors entre nodes per evitar travessar altres activitats.

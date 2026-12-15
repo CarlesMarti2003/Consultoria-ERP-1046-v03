@@ -114,7 +114,7 @@ export function readRoute(hash = window.location.hash) {
   }
   if (page === 'seleccio' && target === 'avaluacio-fitxers') return { page, section: 'comparativa', target }
   if (page === 'millora' && target === 'prioritats') return { page, section: 'canvis', target: '' }
-  if (page === 'projecte' && ['abast', 'apartats'].includes(target)) return { page, section: '', target }
+  if (page === 'projecte' && ['abast', 'apartats', 'client', 'metode-projecte'].includes(target)) return { page, section: '', target }
   return { page, section: defaultSection, target: point }
 }
 
