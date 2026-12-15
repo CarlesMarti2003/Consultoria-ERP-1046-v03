@@ -3,16 +3,12 @@ import { costTotals, fit, parameters, pilot, result, resultRows, scenario, sourc
 
 const score = value => value === null ? 'Pendent' : new Intl.NumberFormat('ca', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
 const euros = value => new Intl.NumberFormat('ca', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value)
-const revision = '?v=avaluacio-20261215'
-const rfpPdfRevision = '?v=rfp-20261215'
-const matrixRevision = '?v=matrius-20261215'
+const documentRevision = '?v=lliurament-20261215'
 const files = [
-  ['RFP d’Odoo', 'Resposta de Llevant ERP per a la simulació', [['RFP-Odoo.docx', 'Word'], ['RFP-Odoo.pdf', 'PDF', rfpPdfRevision]]],
-  ['RFP de Business Central', 'Resposta de Plana Integració per a la simulació', [['RFP-Business-Central.docx', 'Word'], ['RFP-Business-Central.pdf', 'PDF', rfpPdfRevision]]],
-  ['Matriu d’avaluació ERP', 'Tots els criteris, pesos, justificacions i càlculs de les dues RFP', [['Matriu-avaluacio-ERP.xlsx', 'Excel', matrixRevision]]],
-  ['Matriu simplificada', 'Tres criteris per bloc amb els pesos i les notes de la matriu completa', [['Matriu-simplificada-ERP.xlsx', 'Excel', matrixRevision]]],
-  ['ROI d’Odoo', 'Cost extern, dedicació interna i hipòtesis editables dels beneficis', [['ROI-Odoo.xlsx', 'Excel']]],
-  ['ROI de Business Central', 'Mateix horitzó i beneficis per comparar les dues alternatives', [['ROI-Business-Central.xlsx', 'Excel']]],
+  ['RFP d’Odoo', 'Proposta de Llevant ERP', 'RFP-Odoo.pdf', 'PDF'],
+  ['RFP de Business Central', 'Proposta de Plana Integració', 'RFP-Business-Central.pdf', 'PDF'],
+  ['Matriu d’avaluació ERP', 'Criteris, pesos, notes i justificacions de les dues ofertes', 'Matriu-avaluacio-ERP.xlsx', 'Excel'],
+  ['Matriu simplificada', 'Tres criteris per bloc amb els pesos i les notes de la matriu completa', 'Matriu-simplificada-ERP.xlsx', 'Excel'],
 ]
 
 export function SelectionPage({ section }) {
@@ -34,7 +30,6 @@ export function SelectionPage({ section }) {
         <p>Per al pilot triem Odoo 19 Enterprise Custom en Odoo.sh. El cost a tres anys és {euros(bcCost - odooCost)} inferior i queda dins del límit simulat de {euros(scenario.cap)} sense IVA. Business Central supera el límit en {euros(bcCost - scenario.cap)}.</p>
         <p>En Odoo, Compres pot contrastar les línies de diverses ofertes amb la configuració d’ofertes alternatives. La proposta de Business Central preveu una extensió per a eixa comparació. Els dos sistemes admeten recepcions parcials. En el pilot d’Odoo configurarem tres passos, d’entrada a inspecció i després a estoc disponible. Les dues ofertes requerixen adaptacions per conservar els criteris de qualitat aplicats a cada lot i avisar de les ordres afectades.</p>
       </div>
-      <p className="selection-note">Hem valorat les dues ofertes simulades amb els mateixos set blocs de criteris. Els pesos sumen 27. Mantenim la puntuació de Business Central per poder comparar els dos productes, encara que supere el pressupost. En el pilot caldrà provar la migració, la connexió amb comptabilitat, el rendiment i l’accessibilitat.</p>
       <div id="valoracio" className="selection-evaluation">
         <h2>Valoració per criteri</h2>
         <div className="table-scroll" tabIndex="0" role="region" aria-label="Puntuacions dels ERP per criteri">
@@ -61,26 +56,23 @@ export function SelectionPage({ section }) {
             </tbody>
           </table>
         </div>
-        <p>Per comparar les dues opcions, hem estimat els mateixos beneficis de 22.200 € a l’any durant els primers 36 mesos de funcionament. Part del benefici és temps de faena recuperat. En els Excel es pot veure d’on ix cada import i canviar les hipòtesis.</p>
+        <p>Per comparar les dues opcions usem els mateixos beneficis estimats de 22.200 € a l’any. El càlcul inclou el valor de les hores de faena recuperades.</p>
       </div>
       <div id="avaluacio-fitxers" className="selection-evaluation">
         <div className="print-toolbar">
           <h2>Documents de l’avaluació</h2>
           <button type="button" className="diagram-control print-action" onClick={() => window.print()}>Imprimir la comparativa</button>
         </div>
-        <ul className="download-list" role="list">{files.map(([title,description,links]) =>
-          <li key={title}><div><h3>{title}</h3><p>{description}</p></div>
+        <ul className="download-list" role="list">{files.map(([title, description, file, format]) => {
+          const pdf = format === 'PDF'
+          return <li key={file}><div><h3>{title}</h3><p>{description}</p></div>
             <div className="selection-downloads">
-              {links.map(([file, format, version = revision]) => {
-                const pdf = format === 'PDF'
-                return <a key={file} className="text-link"
-                  href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + version}
-                  download={!pdf} target={pdf ? '_blank' : undefined} rel={pdf ? 'noopener' : undefined}
-                  aria-label={`${pdf ? 'Obrir' : 'Descarregar'} ${title} en format ${format}`}>{pdf ? 'Veure PDF' : format}</a>
-              })}
+              <a className="text-link" href={import.meta.env.BASE_URL + 'seleccio-erp/' + file + documentRevision}
+                download={!pdf} target={pdf ? '_blank' : undefined} rel={pdf ? 'noopener' : undefined}
+                aria-label={`${pdf ? 'Obrir' : 'Descarregar'} ${title} en format ${format}`}>{pdf ? 'Veure PDF' : 'Descarregar Excel'}</a>
             </div>
           </li>
-        )}</ul>
+        })}</ul>
       </div>
     </section>}
     {section === 'gap' && <section id="gap" className="section-space wrap">

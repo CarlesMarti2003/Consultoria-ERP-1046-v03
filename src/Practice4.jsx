@@ -225,7 +225,7 @@ export function RequirementsPage({ section }) {
           <tbody>{differentialData.map((item) => <tr key={item.name}><th scope="row">{item.name}<small>{item.fields}</small></th><td><strong>{item.source}.</strong> {item.use}</td><td><StoryReferences ids={item.stories.match(/HU-\d+/g)} /></td></tr>)}</tbody>
         </table>
       </div>
-      <a className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Requisits-ERP-Ceramica-Riu-Sec.pdf?v=final-20261214'} target="_blank" rel="noopener">Consultar els requisits complets (PDF)</a>
+      <a className="text-link next-link" href={import.meta.env.BASE_URL + 'seleccio-erp/Requisits-ERP-Ceramica-Riu-Sec.pdf?v=lliurament-20261215'} target="_blank" rel="noopener">Consultar els requisits complets (PDF)</a>
     </section>}
     {section === 'tasques-erp' && <section id="tasques-erp" className="section-space wrap">
       <p className="requirements-note">Les tasques d’usuari requereixen una entrada o decisió humana. Les tasques de servei automatitzen càlculs, emissions i registres.</p>

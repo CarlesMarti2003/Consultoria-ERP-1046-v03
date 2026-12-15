@@ -129,7 +129,7 @@ function Services() {
       <div className="wrap">
         <header className="service-catalogue-intro">
           <h2 id="service-catalogue-title">{sectionTitle}</h2>
-          <p id="com-es-concreta">El treball amb Ceràmica Riu Sec mostra les activitats que revisem, els problemes detectats i la proposta que estem desenvolupant.</p>
+          <p id="com-es-concreta">Al projecte de Ceràmica Riu Sec pots veure com hem aplicat estos serveis a l’aprovisionament.</p>
           <a className="action-link" href={projectBase}>Veure el projecte de Ceràmica Riu Sec</a>
         </header>
         <div className="service-catalogue">
