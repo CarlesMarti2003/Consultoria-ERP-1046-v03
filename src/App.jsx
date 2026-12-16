@@ -114,16 +114,16 @@ function Home() {
 }
 
 const serviceOfferings = [
-  { title:'Anàlisi de processos', description:'Revisem les activitats, els responsables i el recorregut de la informació. Identifiquem les decisions i les dificultats de coordinació.', result:'Mapa del procés actual i diagnòstic.' },
-  { title:'Definició de requisits', description:'Recollim què necessita cada equip i com es comprovarà que una solució cobreix aquestes necessitats.', result:'Històries d’usuari i dades necessàries.' },
-  { title:'Avaluació de solucions ERP', description:'Preparem criteris per comparar els productes i els mòduls amb les necessitats del procés.', result:'Criteris de comparació i punts a verificar.' },
-  { title:'Planificació de la implantació', description:'Definim les fases, els responsables i les comprovacions que caldrà preparar per al canvi de sistema.', result:'Proposta de fases i validacions.' },
+  { title:'Anàlisi de processos', description:'Estudiem com es fa cada tasca i detectem on es produïxen retards, errors o treball duplicat.', result:'Mapa del procés actual i diagnòstic.' },
+  { title:'Definició de requisits', description:'A partir dels problemes detectats, concretem quines funcions ha de tindre l’ERP.', result:'Històries d’usuari i dades necessàries.' },
+  { title:'Avaluació de solucions ERP', description:'Comparem les alternatives disponibles segons les necessitats i el pressupost de l’empresa.', result:'Criteris de comparació i punts a verificar.' },
+  { title:'Planificació de la implantació', description:'Organitzem la migració de dades, la formació dels treballadors i la posada en marxa del sistema.', result:'Proposta de fases i validacions.' },
 ]
 function Services() {
   const sectionTitle = 'Àrees de treball'
   return <>
     <PageIntro page="serveis" title="Serveis de consultoria ERP" image="serveis-consultoria">
-      Analitzem el treball de cada departament i preparem una proposta perquè l’empresa puga avaluar una solució adequada.
+      Abans de recomanar un ERP, estudiem com treballen els departaments de l’empresa, quins problemes tenen i quines tasques es podrien simplificar.
     </PageIntro>
     <section id="arees-treball" className="section-space services-band" aria-labelledby="service-catalogue-title">
       <div className="wrap">
@@ -166,7 +166,7 @@ function Consultancy() {
   return (
     <>
       <PageIntro page="consultora" title="L’equip de Nexe" image="equip-nexe">
-        Som quatre estudiants d’Enginyeria Informàtica i Matemàtica Computacional. Estudiem com treballa l’empresa, identifiquem on es perd informació i definim què hauria de resoldre una solució ERP.
+        Nexe està formada per un equip de quatre persones amb formació en Enginyeria Informàtica i Matemàtica Computacional. Treballem conjuntament en l’anàlisi de processos, la selecció de sistemes ERP i l’estudi de les dades de l’empresa.
       </PageIntro>
       <section className="section-space team-section" aria-label="Funcions de l’equip">
         <div className="wrap">

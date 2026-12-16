@@ -28,9 +28,9 @@ export function CompletionPage({ section }) {
           </table>
         </div>
       </div>
-      <div><h2>Què hem aprés</h2><ul className="pilot-list" role="list">{lessons.map(([title,text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></div>
+      <div><h2>Què hem aprés</h2>{lessons.map(text => <p key={text}>{text}</p>)}</div>
       <div><h2>Com comprovarem la millora</h2>
-        <p>Mesurarem quatre setmanes abans del pilot i les compararem amb quatre setmanes després que el procés s’haja estabilitzat. Triarem períodes amb un volum de treball i uns materials semblants. Amb les primeres dades acordarem amb el client quins objectius ha d’assolir el pilot.</p>
+        <p>Durant les primeres quatre setmanes del projecte recollirem les dades del procés actual. Una vegada estabilitzat el nou sistema, farem un seguiment addicional de quatre setmanes per comparar els resultats. Triarem períodes amb un volum de treball i uns materials semblants. Amb les primeres dades acordarem amb el client quins objectius ha d’assolir el pilot.</p>
         <div className="table-scroll" role="region" aria-label="Indicadors per validar les millores" tabIndex={0}>
           <table className="selection-table"><caption>Taula 7. Pla proposat de mesurament dels resultats</caption>
             <thead><tr><th scope="col">Indicador</th><th scope="col">Càlcul</th><th scope="col">Responsable i freqüència</th><th scope="col">Direcció esperada</th></tr></thead>
@@ -39,9 +39,9 @@ export function CompletionPage({ section }) {
         </div>
       </div>
       <div><h2>Limitacions i riscos</h2><ul className="pilot-list" role="list">{limitations.map(([title,text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul></div>
-      <div><h2>Següents fases</h2><p>Preveiem huit setmanes. Una part de la configuració i del desenvolupament es farà en paral·lel.</p>
+      <div><h2>Següents fases</h2><p>Les huit setmanes corresponen a la preparació i posada en marxa del sistema. El seguiment posterior queda fora d’este termini. Una part de la configuració i del desenvolupament es farà en paral·lel.</p>
         <ol className="improved-flow">{nextSteps.map(([title,text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
-        <p>Revisarem els indicadors cada mes quan el procés s’haja estabilitzat. Amb les hores i les incidències registrades podrem recalcular el ROI, que ara estimem en un {number((66600 - odooCost - 3900) / (odooCost + 3900) * 100)} % per a 36 mesos de funcionament d’Odoo.</p>
+        <p>Revisarem els indicadors cada mes quan el procés s’haja estabilitzat. Les hores recuperades només suposaran un estalvi de diners si es reduïx alguna despesa. Amb les hores i les incidències registrades podrem recalcular el ROI, que ara estimem en un {number((66600 - odooCost - 3900) / (odooCost + 3900) * 100)} % per a 36 mesos de funcionament d’Odoo.</p>
         <a className="text-link" href={sectionHref('seleccio', 'parametritzacio')}>Consultar la configuració i les proves del pilot</a>
       </div>
     </section>}

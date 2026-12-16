@@ -105,22 +105,22 @@ export const improvementCategories = [
   {
     title: 'Anàlisi i millora', steps: '01–08',
     change: 'Estandarditzar la petició, els recomptes, la comparació d’ofertes, la recepció i el control de qualitat. Simplificar les compres recurrents i unir el registre d’entrada amb l’avís.',
-    reason: 'Redueix les variants del procés i permet reconstruir les decisions sense buscar dades en fitxers separats.',
+    reason: 'Permet consultar per què es va fer una compra i quina informació es va utilitzar per a autoritzar-la.',
   },
   {
     title: 'Resolució de problemes', steps: '02 - 03 - 05 - 06 - 07 - 08',
     change: 'Eliminar registres duplicats, assignar terminis a les aprovacions, prioritzar retards i revisions de qualitat, i registrar les incidències una sola vegada.',
-    reason: 'Atén els colls d’ampolla i evita que una tasca pendent quede invisible per als altres departaments.',
+    reason: 'Cada departament pot consultar quines sol·licituds estan pendents i qui les ha de revisar.',
   },
   {
     title: 'Noves necessitats del negoci', steps: '02',
-    change: 'Proposar a direcció el pas d’una compra reactiva a una reposició planificada. Definir punts de reposició i quantitats objectiu segons demanda, terminis i capacitat de magatzem. És un canvi estratègic proposat que cal validar amb direcció.',
-    reason: 'La proposta permet anticipar les compres i donar suport a l’objectiu de créixer mantenint el control de les existències. No es dona per aprovat cap pla d’ampliació de la fàbrica.',
+    change: 'Planificar les compres abans que s’esgoten les matèries primeres. Proposem que Direcció fixe els punts de reposició segons el consum, els terminis dels proveïdors i la capacitat del magatzem.',
+    reason: 'Si el proveïdor tarda una setmana a servir l’argila, Compres ha de fer la comanda mentre encara queda material per a fabricar durant eixos dies.',
   },
   {
     title: 'Adopció de programari o TIC', steps: '01–08',
     change: 'Compartir dades del pla, estoc, aprovacions, ofertes, comandes, recepcions i qualitat en un ERP, amb avisos quan hi haja canvis o retards.',
-    reason: 'Substitueix la transcripció manual entre correus i fulls per un estat consultable per cada departament.',
+    reason: 'Els departaments consulten la mateixa informació sense haver de copiar-la entre diferents fulls de càlcul.',
   },
 ]
 

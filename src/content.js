@@ -1,8 +1,8 @@
 export const team = [
-  { name: 'Héctor Balaguer Romero', studies: 'Grau en Enginyeria Informàtica (en curs)', role: 'Gerent i responsable de relació amb clients', responsibility: 'Coordina la consultora, defineix les prioritats dels projectes i gestiona la captació i el seguiment de clients.' },
-  { name: 'Carles Martí Corredor', studies: 'Grau en Enginyeria Informàtica (en curs)', role: 'Responsable d’anàlisi de processos', responsibility: 'Documenta el funcionament actual, identifica punts de millora i defineix els processos proposats.' },
-  { name: 'Domingo Zurera González', studies: 'Grau en Enginyeria Informàtica (en curs)', role: 'Responsable de solucions ERP', responsibility: 'Analitza els requisits funcionals, compara solucions ERP i prepara la proposta d’implantació.' },
-  { name: 'Pau Mollar Belis', studies: 'Grau en Matemàtica Computacional (en curs)', role: 'Responsable d’anàlisi de dades', responsibility: 'Defineix les dades i els indicadors necessaris per a avaluar el procés i donar suport a les decisions.' },
+  { name: 'Héctor Balaguer Romero', studies: 'Grau en Enginyeria Informàtica (en curs)', role: 'Gerent i responsable de relació amb clients', responsibility: 'És el contacte del client durant el projecte. Acorda amb l’empresa quins problemes cal resoldre primer i coordina el treball de l’equip de Nexe.' },
+  { name: 'Carles Martí Corredor', studies: 'Grau en Enginyeria Informàtica (en curs)', role: 'Responsable d’anàlisi de processos', responsibility: 'S’encarrega d’estudiar com treballen els departaments del client i de representar els processos amb BPMN. A partir dels problemes detectats, proposa canvis en les activitats i en la coordinació entre els equips.' },
+  { name: 'Domingo Zurera González', studies: 'Grau en Enginyeria Informàtica (en curs)', role: 'Responsable de solucions ERP', responsibility: 'Compara els ERP a partir dels requisits del client. Quan una funció no està disponible de sèrie, estudia si es pot configurar o si cal desenvolupar-la a mida.' },
+  { name: 'Pau Mollar Belis', studies: 'Grau en Matemàtica Computacional (en curs)', role: 'Responsable d’anàlisi de dades', responsibility: 'Treballa amb les dades que registra cada departament. Definix com mesurar els resultats perquè el client puga comparar el procés abans i després del canvi.' },
 ]
 
 export const departments = [

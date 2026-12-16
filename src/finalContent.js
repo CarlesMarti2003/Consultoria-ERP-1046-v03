@@ -1,9 +1,9 @@
 export const objectives = [
-  ['Conéixer el procés i els problemes', 'Assolit en el disseny', 'AS-IS de huit activitats, quatre departaments i diagnòstic de pèrdues d’informació, retards i registres duplicats.'],
-  ['Proposar un procés coordinat amb ERP', 'Assolit en el disseny', 'TO-BE amb responsables humans, tasques d’usuari i de servei, recepcions parcials, bloqueig de lots i tractament de retards.'],
-  ['Definir què ha de resoldre el sistema', 'Assolit en el disseny', 'Onze històries amb criteris d’acceptació, dades necessàries i correspondència amb les tasques del procés.'],
-  ['Justificar la selecció i les adaptacions', 'Assolit com a simulació', 'Dues RFP, matrius amb criteris comuns, GAP per requisit i pressupost de les adaptacions. La selecció continua condicionada al pilot.'],
-  ['Disposar de material a temps i d’un estoc fiable', 'Pendent de mesurar', 'Compararem els terminis de lliurament, els recomptes i les compres urgents abans i després del pilot.'],
+  ['Conéixer el procés i els problemes', 'Completat', 'AS-IS de huit activitats, quatre departaments i diagnòstic de pèrdues d’informació, retards i registres duplicats.'],
+  ['Proposar un procés coordinat amb ERP', 'Completat', 'TO-BE amb responsables humans, tasques d’usuari i de servei, recepcions parcials, bloqueig de lots i tractament de retards.'],
+  ['Definir què ha de resoldre el sistema', 'Completat', 'Onze històries amb criteris d’acceptació, dades necessàries i correspondència amb les tasques del procés.'],
+  ['Justificar la selecció i les adaptacions', 'Odoo proposat', 'Dues RFP, matrius amb criteris comuns, GAP per requisit i pressupost de les adaptacions. La selecció continua condicionada al pilot.'],
+  ['Disposar de material a temps i d’un estoc fiable', 'Pendent de validació', 'Compararem els terminis de lliurament, els recomptes i les compres urgents abans i després del pilot.'],
 ]
 
 export const monitoring = [
@@ -15,11 +15,9 @@ export const monitoring = [
 ]
 
 export const lessons = [
-  ['Què passa quan una entrega és parcial?', 'La part rebuda ha de passar a Qualitat mentre la resta continua pendent en la comanda. Dibuixar els dos recorreguts ens ha ajudat a definir què ha de registrar Magatzem.'],
-  ['Qui és responsable del registre?', 'Magatzem confirma la quantitat i la ubicació. L’ERP actualitza l’estoc i avisa Producció. En el BPMN, la icona indica quina part s’automatitza dins del carril de Magatzem.'],
-  ['Com sabem si un avís funciona?', 'Si es retarda una comanda d’argila, la prova ha de comprovar que Producció rep un avís amb les ordres afectades. Eixe detall és el que obliga a ampliar el sistema.'],
-  ['Què cal comparar en les ofertes?', 'Hem fet servir el mateix nombre d’usuaris, tres anys de servei i els mateixos pesos. També hem inclòs el cost de les adaptacions que demana el procés.'],
-  ['Què representa l’estalvi d’hores?', 'Les hores que es recuperen es poden dedicar a altres tasques. El ROI les valora econòmicament, però l’empresa només estalviarà diners si reduïx alguna despesa.'],
+  'Durant l’anàlisi de Ceràmica Riu Sec hem comprovat que un dels principals problemes és la falta de coordinació entre els departaments. Per exemple, encara que Magatzem haja rebut una comanda, Producció no pot utilitzar el material fins que Qualitat haja revisat i acceptat el lot.',
+  'En representar el procés amb BPMN també hem hagut de tindre en compte situacions que compliquen el funcionament habitual, com els lliuraments parcials, els retards dels proveïdors o el rebuig d’una partida de material. Estes situacions ens han ajudat a concretar els requisits que havia de complir l’ERP.',
+  'En comparar Odoo i Business Central hem identificat quines necessitats es poden cobrir amb la configuració de cada producte i quines requerixen desenvolupaments addicionals. El cost d’estes adaptacions ha sigut un dels factors que hem tingut en compte per a recomanar Odoo.',
 ]
 
 export const limitations = [

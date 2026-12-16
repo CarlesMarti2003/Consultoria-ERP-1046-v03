@@ -156,6 +156,14 @@ export function ProcessPage({ section }) {
   </>
 }
 
+const flowExamples = [
+  'Si hi ha 800 kg d’argila i 200 ja estan reservats, només en queden 600 per a una nova ordre. Així evitem assignar el mateix material a dos treballs.',
+  'Si el proveïdor més barat entrega l’esmalt després de la data de fabricació, Compres pot justificar per què tria una oferta més cara que arriba a temps.',
+  'Si l’esmalt arribarà divendres i s’ha de fabricar dimecres, Producció rep un avís amb les ordres afectades. Si es canvia de proveïdor després de rebre 600 dels 1.000 kg demanats, Compres ha de cancel·lar els 400 kg pendents abans de tornar-los a demanar.',
+  'Si arriben 1.000 kg d’argila, Magatzem els registra com a rebuts. Producció no els pot reservar fins que Qualitat aprove el lot. Si es rebutja, el material continua bloquejat i Compres el reclama al proveïdor.',
+  'Si només arriben 600 dels 1.000 kg d’una comanda i Qualitat els accepta, Magatzem registra els 600 kg com a disponibles. Els altres 400 continuen pendents de lliurament.',
+]
+
 const improvedFlow = [
   ['Planificar i reservar material', 'L’ERP relaciona la necessitat amb la versió del pla i calcula l’estoc utilitzable. Amb estoc suficient, reserva el material i comprova si cal reposar. Si en falta, reserva la part disponible i tramita la quantitat pendent.'],
   ['Autoritzar i comprar', 'Una petició aprovada passa a compres. Si cal corregir-la, torna a revisió. Si es rebutja, es tanca amb el motiu. Compres torna a buscar si cap oferta és adequada. Amb una oferta vàlida, l’ERP emet la comanda.'],
@@ -176,7 +184,7 @@ export function ImprovementPage({ section }) {
     </section>}
     {section === 'recorregut' && <section id="recorregut" className="section-space wrap">
       <h2>Com funcionaria el procés proposat</h2>
-      <ol className="improved-flow">{improvedFlow.map(([title, description], index) => <li key={title} id={'recorregut-' + (index + 1)}><h3>{title}</h3><p>{description}</p></li>)}</ol>
+      <ol className="improved-flow">{improvedFlow.map(([title, description], index) => <li key={title} id={'recorregut-' + (index + 1)}><h3>{title}</h3><p>{description}</p><p><strong>Exemple.</strong> {flowExamples[index]}</p></li>)}</ol>
       <a className="text-link next-link" href={sectionHref('requisits', 'tasques-erp')}>Veure quines tasques necessiten l’ERP</a>
     </section>}
     {section === 'model-proposat' && <section id="model-proposat" className="section-space wrap print-content">

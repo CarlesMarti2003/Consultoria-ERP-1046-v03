@@ -40,6 +40,11 @@ export function SelectionPage({ section }) {
           </table>
         </div>
       </div>
+      <div className="selection-evaluation print:hidden" id="cobertura-funcional">
+        <h3>Per què Odoo obté un 2,72 sobre 5 en cobertura funcional?</h3>
+        <p>Hem valorat cada requisit complet, inclosos els controls específics de Ceràmica Riu Sec. Odoo permet gestionar les compres, les existències i les inspeccions de qualitat, però set dels onze requisits necessiten desenvolupaments addicionals. Per exemple, quan es retarda una comanda, cal identificar les ordres de fabricació afectades.</p>
+        <p>Hem inclòs estes adaptacions en el pressupost. Proposem comprovar-les durant el pilot abans d’autoritzar la implantació definitiva.</p>
+      </div>
       <div id="pressupost-roi" className="selection-evaluation">
         <h2>Pressupost i retorn estimat</h2>
         <div className="table-scroll" tabIndex="0" role="region" aria-label="Pressupost i ROI de les alternatives">
@@ -77,7 +82,22 @@ export function SelectionPage({ section }) {
     </section>}
     {section === 'gap' && <section id="gap" className="section-space wrap">
       <div className="section-heading-row">
-        <p>Odoo necessita desenvolupament a mida per cobrir set històries d’usuari (HU-01, HU-03, HU-05, HU-07, HU-08, HU-10 i HU-11). Això inclou, per exemple, avisar cada ordre afectada per un retard i evitar que s’emeta una compra duplicada en canviar de proveïdor. Estimem 116 hores a 50 €/h, un total de 5.800 € amb les proves i la integració del mòdul.</p>
+        <p>Odoo necessita desenvolupament a mida per cobrir set històries d’usuari (HU-01, HU-03, HU-05, HU-07, HU-08, HU-10 i HU-11). Això inclou, per exemple, avisar Producció de les ordres afectades per un retard i evitar que s’emeta una compra duplicada en canviar de proveïdor. Estimem 116 hores a 50 €/h, un total de 5.800 € amb les proves i la integració del mòdul.</p>
+      </div>
+      <div className="table-scroll" tabIndex="0" role="region" aria-label="Estimació d’hores per adaptació" id="hores">
+        <table className="selection-table">
+          <caption>Taula 5.1. Estimació del desenvolupament d’Odoo a 50 €/h</caption>
+          <thead><tr><th scope="col">Històries</th><th scope="col">Treball previst</th><th scope="col">Hores</th><th scope="col">Import</th></tr></thead>
+          <tbody>{[
+            ['HU-01', 'Conservar les versions del pla de producció', 16],
+            ['HU-03 i HU-10', 'Controlar l’aprovació i l’emissió de comandes', 24],
+            ['HU-05', 'Avisar Producció de les ordres afectades', 24],
+            ['HU-07', 'Conservar la fitxa de qualitat aplicada a cada lot', 24],
+            ['HU-08 i HU-11', 'Evitar avisos duplicats i controlar la substitució de proveïdors', 20],
+            ['Conjunt del mòdul', 'Proves i integració', 8],
+          ].map(([id,task,hours]) => <tr key={id}><th scope="row">{id}</th><td>{task}</td><td>{hours}</td><td>{euros(hours * 50)}</td></tr>)}</tbody>
+          <tfoot><tr><th scope="row" colSpan={2}>Total estimat</th><td>116</td><td>{euros(5800)}</td></tr></tfoot>
+        </table>
       </div>
       <ul className="gap-list" role="list">{fit.map(({ id, label, data, odoo, adaptation, resolution, test }) =>
         <li key={id} id={id.toLowerCase()}>
